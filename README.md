@@ -1,42 +1,58 @@
-# InfraPilot v0.1
+# InfraPilot v0.2
 
-当前后端升级的精简源码备份。来源提交：`ecb04c10066f5c0dc1f5cb337577cee78a63eaf3`。
+Qt/QML 界面接入阶段的精简源码备份，来自固定完整提交 `c72e7589d7127026f1a4185d73f048904ed356ea`。
+独立 `v0.2` 分支保留当前实现；`v0.1` 与 `main` 不变。
 
-## 包含与排除
+## 本阶段范围与边界
 
-保留运行代码、依赖配置、使用说明、测试代码与必要样例，以及原桥梁检测模型 `best.pt` 和道路检测模型 `best2.pt`。
-LTPP 公共源数据子集与 JTG 5210-2018 规范节选是导入/预测测试、检索所需输入，因此保留原路径及来源信息；文件位于 `docs/*/evidence/` 不代表它们是运行日志。JTG 语料是 22 条人工核实节选，不是完整标准或专业认证。
+已接入原有业务页面、AI 设置与报告、数据导入与可信人工确认、会话恢复、规范检索、图表、离线地图、资产与构件历史。地图默认无在线底图；仅展示输入中真实存在且支持的坐标，缺失或未知坐标不会被编造。
+本阶段完成源码级界面接入。Qt 安装包、干净 Windows 环境、真实 YOLO/媒体、真实付费 API 与在线底图服务的验收仍属于后续 v0.3，不因本分支发布而视作通过。既有未接入功能仍保持其提示，不宣称所有业务均已支持。
 
-不含测试日志、审查报告、模型验收输出、证据图片、历史运行工件、数据库、凭据、虚拟环境和新增 embedding/reranker 权重。源数据 manifest 中移除了已排除的解析验证报告条目及旧验收结论块，保留其余来源与输入哈希。
-本分支是精简文件快照；文件树和提交号与完整本地历史不同。完整历史及当次过程材料已另存完整备份。
+## 安装与入口
 
-## 当前范围
-
-已实现数据与迁移、规范评定、预测与养护、智能体协议和会话恢复、可信人工确认、本地检索、图表报告、录制检测车文件导入等后端接口。
-原 Tk 界面仍是入口；新后端功能尚未全部接入界面。v0.2 计划接入新功能界面；v0.3 计划真实模型、真实检测车数据与干净安装环境验收。这些后续阶段未在 v0.1 中完成。
-真实 DeepSeek 调用、真实检测车适配和干净 Windows 安装尚未验收。不要将合成样例计算结果当作工程准确率证明，也不要对真实业务库试跑迁移。
-
-## 使用入口
-
-在独立环境中安装 `requirements.txt`；MAS 检索依赖与固定模型准备见 `requirements-mas.txt` 和 `docs/mas/knowledge.md`。旧应用需要图形显示、OpenCV 等运行依赖。模型运行时不会自动下载；不要提交 API 密钥或运行数据库。
+在独立 Python 环境中安装原有依赖和 Qt 依赖。`requirements-qt.txt` 固定 `PySide6==6.8.3`，开发验证使用 Python 3.12；这不是干净安装验收保证。
 
 ```sh
+python -m pip install -r requirements.txt
+python -m pip install -r requirements-qt.txt
 python main.py
-python -m unittest discover -s tests -v
-python tools/evaluate_mas.py --mode mock
-python tools/replay_vehicle.py tests/fixtures/vehicle/simulated-recording.jsonl --mapping tests/fixtures/vehicle/mapping.json
+python workspace.py
+python main_qt.py
+python main_qt.py --roles
 ```
 
-`tools/evaluate_mas.py` 需要带有有效 HEAD 的 Git checkout；请使用克隆目录，纯源码 ZIP 不含 `.git`。
+- `main.py` 保留原 Tk 兼容入口。
+- `workspace.py` 与 `main_qt.py` 打开 Qt 工作区。
+- `main_qt.py --roles` 打开 Qt 原角色业务页面。
+- 新 Qt 入口默认使用关闭后清理的独立空预览库，不打开正式业务库。
 
-`--mode mock` 不调用付费远程模型；缺本地检索模型会如实报告外部阻塞。检测车样例为合成录制输入。
+需要明确标记的模拟数据与可重开会话时，首次使用一个不存在的新目录：
 
-## 测试与历史依赖
+```sh
+python workspace.py --demo --preview-dir .runtime/v02-preview
+python main_qt.py --roles --demo --preview-dir .runtime/v02-roles-preview
+```
 
-源码与测试保持来源版本，未通过删测试或改断言适配快照。四个回归测试直接读取旧 Git 提交：
-- `tests/test_decision_execution.py`：原 v3 迁移生产代码
-- `tests/test_infra_assessment.py`：原 v2 迁移生产代码
-- `tests/test_decision_ui_compatibility.py`：原决策界面代码
-- `tests/test_mas_core.py`：原会话存储代码
+后续可用同一路径重开本程序创建且标记完整的预览目录。已有普通目录、正式业务库、符号链接或不兼容库会被拒绝；不要把生产数据库复制进去。`--demo` 表示合成数据，不能作为真实工程结果。
 
-要完整复跑这四项，请使用已交付 Git bundle 恢复完整历史后运行；仅下载或克隆本精简分支不会得到所需原提交。此备份发布不代表完整项目、全部平台或全套测试验收通过。
+规范检索的固定模型准备见 `docs/mas/knowledge.md` 和 `requirements-mas.txt`；使用已有本地模型时显式传入 `--knowledge-model-root /path/to/mas-models`，运行时不会自动下载。原 `best.pt`、`best2.pt` 检测器权重保留，新 embedding/reranker 权重未随 Git 分发。
+
+当前 `CivilEngSystem.spec` 仍是旧 Tk 打包入口，并非 Qt 安装包配置。Qt 的索力视频子进程在冻结打包模式尚未完成接入，不要据此生成或宣称可分发的 Qt Windows 安装版。
+
+## 备份内容
+
+包含运行代码、Qt QML、依赖配置、使用说明、测试代码与必要输入；不包含过程日志、审查报告、验收输出、证据图片、运行数据库、凭据、虚拟环境或历史运行工件。
+`docs/infra/evidence/ltpp-sdr40-az1024/` 的 31 个文件是公共来源数据、测试输入、提取脚本和来源说明；`docs/mas/evidence/` 仅保留两份 JTG 来源语料。它们虽位于 evidence 路径，却不是本轮测试结果。JTG 语料仅为人工核实的节选，不是完整标准或专业认证。源 manifest 保留输入哈希，排除生成解析报告及旧验收结论块。
+
+发布文件树与完整本地提交不同；除本 README 与精简来源 manifest 外，保留文件使用来源提交的原始字节。完整历史和当次运行材料另存备份。
+
+## 测试限制
+
+```sh
+python -m unittest discover -s tests -v
+python tools/evaluate_mas.py --mode mock
+```
+
+完整来源版本的测试结果不等于这个精简分支在任意环境已全部验收。GUI 测试需要图形显示和相应依赖；真实付费 API 留待用户另行测试。
+部分迁移/兼容回归直接读取原 Git 历史对象，包括 `test_decision_execution.py`、`test_infra_assessment.py`、`test_decision_ui_compatibility.py` 和 `test_mas_core.py`。要完整复跑这些历史测试，请使用已交付 Git bundle 恢复完整历史；本精简发布不包含全部原提交，不删测试、不弱化断言。
+`tools/evaluate_mas.py` 也需要有效 Git HEAD；应从克隆目录运行，纯源码 ZIP 不含 `.git`。Mock 模式不调用付费远程模型，缺少真实本地检索模型会如实报告阻塞。

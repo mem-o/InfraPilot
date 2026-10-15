@@ -1,0 +1,3 @@
+# Optional QML frontend. Install alongside the existing requirements.txt.
+# Verified here with Python 3.12.14; desktop/Windows packaging is separate acceptance.
+PySide6==6.8.3

@@ -251,6 +251,19 @@ class SessionStore:
             conn.execute('INSERT INTO mas_sessions VALUES (?,?,?)', (ident, title, _now()))
         return ident
 
+    def list_sessions(self):
+        """Read-only detached session summaries in stable creation order."""
+        with self._transaction() as conn:
+            return [dict(row) for row in conn.execute(
+                'SELECT id,title,created_at FROM mas_sessions ORDER BY created_at,rowid')]
+
+    def list_runs(self, session_id):
+        """Read-only public runs, scoped to a verified owning session."""
+        with self._transaction() as conn:
+            self._session(session_id)
+            return [self._public_run(row) for row in conn.execute(
+                'SELECT * FROM mas_runs WHERE session_id=? ORDER BY created_at,rowid', (session_id,))]
+
     def start_run(self, session_id):
         ident = 'run:' + uuid4().hex
         with self._transaction() as conn:

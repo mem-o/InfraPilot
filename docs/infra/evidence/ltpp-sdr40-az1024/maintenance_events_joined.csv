@@ -1,0 +1,9 @@
+SOURCE_TABLE,STATE_CODE,SHRP_ID,CONSTRUCTION_NO,IMP_DATE,IMP_TYPE,IMP_TYPE_DESCRIPTION,RECORD_STATUS,DATA_AVAIL_IMS,SOURCE_PK,DATE_PRECISION,COVERAGE_COMPLETENESS
+MNT_IMP,4,1024,2,1989-01-01 00:00:00,25,"Patch Pot Holes - Hand Spread, Compacted with Truck",E,N,"[4,""1024"",""1989-01-01 00:00:00"",""25""]",as_recorded_precision_not_provided,unknown
+MNT_IMP,4,1024,3,1990-01-01 00:00:00,1,Crack Sealing,E,N,"[4,""1024"",""1990-01-01 00:00:00"",""1""]",as_recorded_precision_not_provided,unknown
+MNT_IMP,4,1024,3,1990-01-01 00:00:00,25,"Patch Pot Holes - Hand Spread, Compacted with Truck",E,N,"[4,""1024"",""1990-01-01 00:00:00"",""25""]",as_recorded_precision_not_provided,unknown
+MNT_IMP,4,1024,4,1994-07-01 00:00:00,25,"Patch Pot Holes - Hand Spread, Compacted with Truck",E,Y,"[4,""1024"",""1994-07-01 00:00:00"",""25""]",as_recorded_precision_not_provided,unknown
+MNT_IMP,4,1024,5,1997-03-17 00:00:00,1,Crack Sealing,E,N,"[4,""1024"",""1997-03-17 00:00:00"",""1""]",as_recorded_precision_not_provided,unknown
+MNT_IMP,4,1024,6,1997-07-07 00:00:00,25,"Patch Pot Holes - Hand Spread, Compacted with Truck",E,Y,"[4,""1024"",""1997-07-07 00:00:00"",""25""]",as_recorded_precision_not_provided,unknown
+MNT_IMP,4,1024,7,1998-02-03 00:00:00,34,Fog Seal Coat,E,N,"[4,""1024"",""1998-02-03 00:00:00"",""34""]",as_recorded_precision_not_provided,unknown
+RHB_IMP,4,1024,8,1999-04-01 00:00:00,51,Mill Off AC and Overlay with AC,E,Y,"[4,""1024"",""1999-04-01 00:00:00"",""51""]",as_recorded_precision_not_provided,unknown

@@ -1,0 +1,28 @@
+{
+  "version": "synthetic-quotes/1",
+  "currency": "CNY",
+  "quotes": {
+    "longitudinal": {
+      "action": "crack_sealing",
+      "quantity_unit": "m",
+      "unit_price": 40,
+      "source": "synthetic:quote-A",
+      "quoted_at": "2025-12-01T00:00:00+00:00",
+      "simulated": true,
+      "pavement_types": [
+        "asphalt"
+      ]
+    },
+    "pothole": {
+      "action": "local_patching",
+      "quantity_unit": "m2",
+      "unit_price": 180,
+      "source": "synthetic:quote-B",
+      "quoted_at": "2025-12-01T00:00:00+00:00",
+      "simulated": true,
+      "pavement_types": [
+        "asphalt"
+      ]
+    }
+  }
+}

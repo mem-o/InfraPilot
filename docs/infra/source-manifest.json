@@ -1,0 +1,431 @@
+{
+  "retrieved_at_utc": "2026-10-14",
+  "official_sources": [
+    {
+      "label": "JTG5210 formal Chinese PDF",
+      "path": "JTG_5210_2018_official.pdf",
+      "url": "https://xxgk.mot.gov.cn/2020/jigou/glj/202006/P020230330565298344924.pdf",
+      "bytes": 1173644,
+      "sha256": "0aaf7e221fdd2ddb94e0b105ae0f7e161361dde21042c45220bbb0e3da3f47e4"
+    },
+    {
+      "label": "Official current standards list November2025",
+      "path": "current_standards_202511.pdf",
+      "url": "https://xxgk.mot.gov.cn/2020/jigou/glj/202511/P020251113378626666763.pdf",
+      "bytes": 370601,
+      "sha256": "cd82a5f1e0721bc2e2118ebfd1fe9f5b2594e9d75cb8bacc2fcf239527178725"
+    },
+    {
+      "label": "FHWA IMS guide May2021",
+      "path": "LTPP_IMS_2021.pdf",
+      "url": "https://www.fhwa.dot.gov/publications/research/infrastructure/pavements/21038/21038.pdf",
+      "bytes": 2629650,
+      "sha256": "dc587c128ae186a7085e9502e8ad881208021a1761f4fcc12ea9a61c64ef4b1d"
+    },
+    {
+      "label": "Old SDR30 guide linked by plan page",
+      "path": "LTPP_IMS_USER_GUIDE_SDR_30.pdf",
+      "url": "https://infopave.fhwa.dot.gov/InfoPave_Repository/files/LTPP_IMS_USER_GUIDE_SDR_30.pdf",
+      "bytes": 2682881,
+      "sha256": "031c22f3f4226e71c8c391defd856deb971f8d119178d7ce5a21c8a3543563e4"
+    },
+    {
+      "label": "SDR40 - MAINT_REHAB.zip",
+      "path": "maint.zip",
+      "url": "https://du993ylnpbddg.cloudfront.net/SDR/40/By_Volume/Pavement%20Structure%20and%20Construction/SDR40%20-%20MAINT_REHAB.zip",
+      "official_link_resolver": "https://infopave.fhwa.dot.gov/DownloadTracker/SDR/Volume/3306",
+      "bytes": 1289577,
+      "sha256": "b35569b14782fddc203bf21b4892273249d1a21b19090b9c70123413481263db",
+      "version": "SDR40"
+    },
+    {
+      "label": "SDR40 - MONITORING.zip",
+      "path": "monitor.zip",
+      "url": "https://du993ylnpbddg.cloudfront.net/SDR/40/By_Volume/Performance/SDR40%20-%20MONITORING.zip",
+      "official_link_resolver": "https://infopave.fhwa.dot.gov/DownloadTracker/SDR/Volume/3376",
+      "bytes": 23300672,
+      "sha256": "8ea83ee989bad7ca5871cb7df7ab797276404ec2eed56a3c29aba99ce3a70a44",
+      "version": "SDR40"
+    },
+    {
+      "label": "SDR40 - ADMINISTRATION.zip",
+      "path": "admin.zip",
+      "url": "https://du993ylnpbddg.cloudfront.net/SDR/40/By_Volume/Climate/SDR40%20-%20ADMINISTRATION.zip",
+      "official_link_resolver": "https://infopave.fhwa.dot.gov/DownloadTracker/SDR/Volume/3323",
+      "bytes": 2400213,
+      "sha256": "15c2f1278dcf61e93253e4c0d54d9c5899f9eb3a1c668814a47f15efad3204b4",
+      "version": "SDR40"
+    }
+  ],
+  "local_artifacts": [
+    {
+      "path": "build_subset.py",
+      "bytes": 7446,
+      "sha256": "e65961c3cc35d60e788e3fb87492f66015bc848e56490544123423b13dbcb0f7"
+    },
+    {
+      "path": "minimal_subset/EXPERIMENT_SECTION.csv",
+      "bytes": 1031,
+      "sha256": "c0695f620ee8eca343432b32c6793bf5ff580f713fb1d437a823368eef80eb85"
+    },
+    {
+      "path": "minimal_subset/EXPERIMENT_SECTION.jsonl",
+      "bytes": 3282,
+      "sha256": "4c1e0d42083e423d1494d24f213a9e5a6a40bcc0eeb3bf33561e744cdf28abc2"
+    },
+    {
+      "path": "minimal_subset/MNT_IMP.csv",
+      "bytes": 340,
+      "sha256": "67969eb7a292560f352375a1f2f5d228f81d4ad26f93c1deaee6d0111aa209aa"
+    },
+    {
+      "path": "minimal_subset/MNT_IMP.jsonl",
+      "bytes": 1006,
+      "sha256": "013e7e5850c8eb2050c0f214a2fd0ae5dcffb1be9fa212a90a5d2e1532a380ad"
+    },
+    {
+      "path": "minimal_subset/MON_HSS_PROFILE_SECTION.csv",
+      "bytes": 16482,
+      "sha256": "4106d217285f5f8c0aa0f476d4190049e8ad54a827864258e115840a3987c07a"
+    },
+    {
+      "path": "minimal_subset/MON_HSS_PROFILE_SECTION.jsonl",
+      "bytes": 44808,
+      "sha256": "bf4a3aa60cc00cdf55b618c8235d0199ab58a6c3d56ebaad161e5f53691ad83c"
+    },
+    {
+      "path": "minimal_subset/MON_HSS_RUN_NO.csv",
+      "bytes": 23850,
+      "sha256": "af7645dedb902f63159bca8fbe8eb38fce2197ac86d91b925a91fde43d26e948"
+    },
+    {
+      "path": "minimal_subset/MON_HSS_RUN_NO.jsonl",
+      "bytes": 65455,
+      "sha256": "99f9aa442ca6c29c4512be20532ca183a6586dfc4f1d408f08149e6dba9f246c"
+    },
+    {
+      "path": "minimal_subset/MON_HSS_VISIT_NO.csv",
+      "bytes": 2004,
+      "sha256": "65854ee23836c78a60903365a40739a71df465f4eaa5167c3cea46c38d6e88f9"
+    },
+    {
+      "path": "minimal_subset/MON_HSS_VISIT_NO.jsonl",
+      "bytes": 7274,
+      "sha256": "47787b56ef0b8cfdb84b7bd1b5b3ce881f475fc5f7d7819ae0773cec8ea2a176"
+    },
+    {
+      "path": "minimal_subset/RHB_IMP.csv",
+      "bytes": 185,
+      "sha256": "59c6cc3ee9bd3bc8010981de24ad48a362b5ccb8cee9143eea3a9c2e753a192f"
+    },
+    {
+      "path": "minimal_subset/RHB_IMP.jsonl",
+      "bytes": 223,
+      "sha256": "51ce6ac5114a74c8b829786475f337a207a1e8d7cba38e62e5ce9f5ed6f32f1a"
+    },
+    {
+      "path": "minimal_subset/calendar_9_to_15_month_pair_examples.csv",
+      "bytes": 1329,
+      "sha256": "ea99c64117d5f278752e99b383dfdebb418e1805421228ae753d8737d4b25c54"
+    },
+    {
+      "path": "minimal_subset/calendar_9_to_15_month_pair_examples.jsonl",
+      "bytes": 3277,
+      "sha256": "0a05907d2b0aac1c8b102c751bbbbb226515b83a30a28a5f163349572686d64e"
+    },
+    {
+      "path": "minimal_subset/codes.csv",
+      "bytes": 10159,
+      "sha256": "1683279fbb38c06938d5eb0bf00e85d1e66a97739124e53730a043d51045cc40"
+    },
+    {
+      "path": "minimal_subset/codes.jsonl",
+      "bytes": 23631,
+      "sha256": "3d8881c7a896734bf986421f8a3b9d1a8ac4d5ad5eea3095d74a50c0f4943e94"
+    },
+    {
+      "path": "minimal_subset/data_dictionary.csv",
+      "bytes": 11180,
+      "sha256": "af7cf17a77e5da3a6f9518c004c3978b03c1d4de13276e07ec5a51636a39a212"
+    },
+    {
+      "path": "minimal_subset/data_dictionary.jsonl",
+      "bytes": 24290,
+      "sha256": "bd41c28b0b48af36b935a6ca427b9ff47af0e3766badb474a2741701e07b4f62"
+    },
+    {
+      "path": "minimal_subset/iri_per_run_joined.csv",
+      "bytes": 29045,
+      "sha256": "07f2c002e9d091c22cc979f18f05ea0995a241b555cc3212fd8e3d1b7cc0f27f"
+    },
+    {
+      "path": "minimal_subset/iri_per_run_joined.jsonl",
+      "bytes": 76667,
+      "sha256": "3cdb5e01479ffe973c4d2046aeb72ac1e3b49e6097b78f2ff423ffb4027f8413"
+    },
+    {
+      "path": "minimal_subset/iri_per_visit_derived.csv",
+      "bytes": 4848,
+      "sha256": "38b22920321b1a922b2f6baa3ab3ecbd4344540e05c7e7e0051b095639da2a6f"
+    },
+    {
+      "path": "minimal_subset/iri_per_visit_derived.jsonl",
+      "bytes": 8539,
+      "sha256": "5cf2e18313dd7994af49cee76a03fd5e6bdf48dc124e708f90576d4cfb4b1bf9"
+    },
+    {
+      "path": "minimal_subset/maintenance_events_joined.csv",
+      "bytes": 1522,
+      "sha256": "7ed6fb4bdc3397fcbec1811313780de109d334c69c1f4143848be043531895c9"
+    },
+    {
+      "path": "minimal_subset/maintenance_events_joined.jsonl",
+      "bytes": 2998,
+      "sha256": "643e7b92e4e933868bf879e8dd81a62bcffae008f55efc9bb1338576e49b6684"
+    },
+    {
+      "path": "minimal_subset/subset_summary.json",
+      "bytes": 1355,
+      "sha256": "00c2dc0a629d0224987921bfeb814858282edd37c778a87fe865188e67848d86"
+    },
+    {
+      "path": "minimal_subset/table_dictionary.csv",
+      "bytes": 621,
+      "sha256": "fcfbf10d9f627815dbdffe207adb6cca2bdba150b94fc661502a919173f89fbb"
+    },
+    {
+      "path": "minimal_subset/table_dictionary.jsonl",
+      "bytes": 861,
+      "sha256": "36f606e8ed85daa3a5e2e04774c0caa633cb68d8532f70993d81fdf50178231d"
+    },
+    {
+      "path": "prepare_standard_cases.py",
+      "bytes": 5291,
+      "sha256": "4ab3ceb0d9ab04a6f3b84258f01128c39d1ad8164ed41ea2a445228a76e193b2"
+    },
+    {
+      "path": "raw/MAINT_REHAB/Maint_Rehab.mdb",
+      "bytes": 11247616,
+      "sha256": "92f09c342fe5cff01b73afa65be491f23cefb33af0f4e6280886a4abba3dd590"
+    },
+    {
+      "path": "raw/MAINT_REHAB/Recommended Citation.txt",
+      "bytes": 160,
+      "sha256": "c3359faf83fa46b8c4a6c6515f4ee9fe6ebedfdd14ca8d1b2de8e8830d97e091"
+    },
+    {
+      "path": "raw/SDR40 - ADMINISTRATION/Administration.mdb",
+      "bytes": 20840448,
+      "sha256": "4f26b8279283967321e95e3edccb53f4b8c7fe2f17d40b6c91aed17215deab41"
+    },
+    {
+      "path": "raw/SDR40 - ADMINISTRATION/Recommended Citation.txt",
+      "bytes": 160,
+      "sha256": "c3359faf83fa46b8c4a6c6515f4ee9fe6ebedfdd14ca8d1b2de8e8830d97e091"
+    },
+    {
+      "path": "raw/SDR40 - MONITORING/Monitoring.mdb",
+      "bytes": 142213120,
+      "sha256": "77731d4b32ae0e271a2e6af247d5834dabd3daf0ddc93f20c9dc9317bc61498a"
+    },
+    {
+      "path": "raw/SDR40 - MONITORING/Recommended Citation.txt",
+      "bytes": 160,
+      "sha256": "c3359faf83fa46b8c4a6c6515f4ee9fe6ebedfdd14ca8d1b2de8e8830d97e091"
+    },
+    {
+      "path": "reference_review.txt",
+      "bytes": 14485,
+      "sha256": "f339e36264ac61f13fb2bab4def4554d4b795d51dc0cd369d60f9010707902f7"
+    },
+    {
+      "path": "standard_reference_cases.json",
+      "bytes": 22171,
+      "sha256": "3a16067d0ff7a9537593841777a303b1335d6110964bc5ef218b71b9beb02fd8"
+    },
+    {
+      "path": "extract_source_tables.py",
+      "bytes": 884,
+      "sha256": "c7a1c99f2075cf29b3e35dc65ceec178bd9b660b34fa43b52bbdae8ec49240db"
+    },
+    {
+      "path": "parse_validation.json",
+      "bytes": 523,
+      "sha256": "eccc1d59ceb6abeb5c3c4139dcdc1ff90d2d8a62019c5b4e18295fe43ed0d569"
+    }
+  ],
+  "release_date_discrepancy": "SDR portal says September2026; archives recommended citation says August2026; keep SDR40 identity plus hashes.",
+  "path_conventions": {
+    "official_sources_and_local_artifacts": "Original material-review workspace-relative paths, retained verbatim for source hashes; not all originals are committed.",
+    "committed_subset_directory": "docs/infra/evidence/ltpp-sdr40-az1024",
+    "reproduction": "See the committed subset README; use a scratch directory for raw extraction."
+  },
+  "access_and_license_evidence": {
+    "checked_at_utc": "2026-10-14",
+    "publisher": "Federal Highway Administration",
+    "metadata_url": "https://catalog.data.gov/dataset/long-term-pavement-performance-ltpp",
+    "dataset_identifier": "DOT-679",
+    "access_level": "public",
+    "license_url_as_supplied": "https://www.usa.gov/government-works",
+    "license_redirect": "https://www.usa.gov/government-copyright",
+    "observed_download_flow": "No login or click-through license required by the official SDR download links.",
+    "limitation": "Records public access and the dataset-supplied license link, not a blanket permission for all government-site content or agency endorsement. Original citation retained; official JTG PDF is not redistributed."
+  },
+  "committed_evidence": [
+    {
+      "path": "docs/infra/evidence/ltpp-sdr40-az1024/EXPERIMENT_SECTION.csv",
+      "bytes": 1031,
+      "sha256": "c0695f620ee8eca343432b32c6793bf5ff580f713fb1d437a823368eef80eb85"
+    },
+    {
+      "path": "docs/infra/evidence/ltpp-sdr40-az1024/EXPERIMENT_SECTION.jsonl",
+      "bytes": 3282,
+      "sha256": "4c1e0d42083e423d1494d24f213a9e5a6a40bcc0eeb3bf33561e744cdf28abc2"
+    },
+    {
+      "path": "docs/infra/evidence/ltpp-sdr40-az1024/MNT_IMP.csv",
+      "bytes": 340,
+      "sha256": "67969eb7a292560f352375a1f2f5d228f81d4ad26f93c1deaee6d0111aa209aa"
+    },
+    {
+      "path": "docs/infra/evidence/ltpp-sdr40-az1024/MNT_IMP.jsonl",
+      "bytes": 1006,
+      "sha256": "013e7e5850c8eb2050c0f214a2fd0ae5dcffb1be9fa212a90a5d2e1532a380ad"
+    },
+    {
+      "path": "docs/infra/evidence/ltpp-sdr40-az1024/MON_HSS_PROFILE_SECTION.csv",
+      "bytes": 16482,
+      "sha256": "4106d217285f5f8c0aa0f476d4190049e8ad54a827864258e115840a3987c07a"
+    },
+    {
+      "path": "docs/infra/evidence/ltpp-sdr40-az1024/MON_HSS_PROFILE_SECTION.jsonl",
+      "bytes": 44808,
+      "sha256": "bf4a3aa60cc00cdf55b618c8235d0199ab58a6c3d56ebaad161e5f53691ad83c"
+    },
+    {
+      "path": "docs/infra/evidence/ltpp-sdr40-az1024/MON_HSS_RUN_NO.csv",
+      "bytes": 23850,
+      "sha256": "af7645dedb902f63159bca8fbe8eb38fce2197ac86d91b925a91fde43d26e948"
+    },
+    {
+      "path": "docs/infra/evidence/ltpp-sdr40-az1024/MON_HSS_RUN_NO.jsonl",
+      "bytes": 65455,
+      "sha256": "99f9aa442ca6c29c4512be20532ca183a6586dfc4f1d408f08149e6dba9f246c"
+    },
+    {
+      "path": "docs/infra/evidence/ltpp-sdr40-az1024/MON_HSS_VISIT_NO.csv",
+      "bytes": 2004,
+      "sha256": "65854ee23836c78a60903365a40739a71df465f4eaa5167c3cea46c38d6e88f9"
+    },
+    {
+      "path": "docs/infra/evidence/ltpp-sdr40-az1024/MON_HSS_VISIT_NO.jsonl",
+      "bytes": 7274,
+      "sha256": "47787b56ef0b8cfdb84b7bd1b5b3ce881f475fc5f7d7819ae0773cec8ea2a176"
+    },
+    {
+      "path": "docs/infra/evidence/ltpp-sdr40-az1024/README.md",
+      "bytes": 4090,
+      "sha256": "7283a011e1addcbd1c153213f547bb7dafa9a2f627c709297ecad656d60f9dac"
+    },
+    {
+      "path": "docs/infra/evidence/ltpp-sdr40-az1024/RHB_IMP.csv",
+      "bytes": 185,
+      "sha256": "59c6cc3ee9bd3bc8010981de24ad48a362b5ccb8cee9143eea3a9c2e753a192f"
+    },
+    {
+      "path": "docs/infra/evidence/ltpp-sdr40-az1024/RHB_IMP.jsonl",
+      "bytes": 223,
+      "sha256": "51ce6ac5114a74c8b829786475f337a207a1e8d7cba38e62e5ce9f5ed6f32f1a"
+    },
+    {
+      "path": "docs/infra/evidence/ltpp-sdr40-az1024/Recommended Citation.txt",
+      "bytes": 160,
+      "sha256": "c3359faf83fa46b8c4a6c6515f4ee9fe6ebedfdd14ca8d1b2de8e8830d97e091"
+    },
+    {
+      "path": "docs/infra/evidence/ltpp-sdr40-az1024/build_subset.py",
+      "bytes": 7446,
+      "sha256": "e65961c3cc35d60e788e3fb87492f66015bc848e56490544123423b13dbcb0f7"
+    },
+    {
+      "path": "docs/infra/evidence/ltpp-sdr40-az1024/calendar_9_to_15_month_pair_examples.csv",
+      "bytes": 1329,
+      "sha256": "ea99c64117d5f278752e99b383dfdebb418e1805421228ae753d8737d4b25c54"
+    },
+    {
+      "path": "docs/infra/evidence/ltpp-sdr40-az1024/calendar_9_to_15_month_pair_examples.jsonl",
+      "bytes": 3277,
+      "sha256": "0a05907d2b0aac1c8b102c751bbbbb226515b83a30a28a5f163349572686d64e"
+    },
+    {
+      "path": "docs/infra/evidence/ltpp-sdr40-az1024/codes.csv",
+      "bytes": 10159,
+      "sha256": "1683279fbb38c06938d5eb0bf00e85d1e66a97739124e53730a043d51045cc40"
+    },
+    {
+      "path": "docs/infra/evidence/ltpp-sdr40-az1024/codes.jsonl",
+      "bytes": 23631,
+      "sha256": "3d8881c7a896734bf986421f8a3b9d1a8ac4d5ad5eea3095d74a50c0f4943e94"
+    },
+    {
+      "path": "docs/infra/evidence/ltpp-sdr40-az1024/data_dictionary.csv",
+      "bytes": 11180,
+      "sha256": "af7cf17a77e5da3a6f9518c004c3978b03c1d4de13276e07ec5a51636a39a212"
+    },
+    {
+      "path": "docs/infra/evidence/ltpp-sdr40-az1024/data_dictionary.jsonl",
+      "bytes": 24290,
+      "sha256": "bd41c28b0b48af36b935a6ca427b9ff47af0e3766badb474a2741701e07b4f62"
+    },
+    {
+      "path": "docs/infra/evidence/ltpp-sdr40-az1024/extract_source_tables.py",
+      "bytes": 884,
+      "sha256": "c7a1c99f2075cf29b3e35dc65ceec178bd9b660b34fa43b52bbdae8ec49240db"
+    },
+    {
+      "path": "docs/infra/evidence/ltpp-sdr40-az1024/iri_per_run_joined.csv",
+      "bytes": 29045,
+      "sha256": "07f2c002e9d091c22cc979f18f05ea0995a241b555cc3212fd8e3d1b7cc0f27f"
+    },
+    {
+      "path": "docs/infra/evidence/ltpp-sdr40-az1024/iri_per_run_joined.jsonl",
+      "bytes": 76667,
+      "sha256": "3cdb5e01479ffe973c4d2046aeb72ac1e3b49e6097b78f2ff423ffb4027f8413"
+    },
+    {
+      "path": "docs/infra/evidence/ltpp-sdr40-az1024/iri_per_visit_derived.csv",
+      "bytes": 4848,
+      "sha256": "38b22920321b1a922b2f6baa3ab3ecbd4344540e05c7e7e0051b095639da2a6f"
+    },
+    {
+      "path": "docs/infra/evidence/ltpp-sdr40-az1024/iri_per_visit_derived.jsonl",
+      "bytes": 8539,
+      "sha256": "5cf2e18313dd7994af49cee76a03fd5e6bdf48dc124e708f90576d4cfb4b1bf9"
+    },
+    {
+      "path": "docs/infra/evidence/ltpp-sdr40-az1024/maintenance_events_joined.csv",
+      "bytes": 1522,
+      "sha256": "7ed6fb4bdc3397fcbec1811313780de109d334c69c1f4143848be043531895c9"
+    },
+    {
+      "path": "docs/infra/evidence/ltpp-sdr40-az1024/maintenance_events_joined.jsonl",
+      "bytes": 2998,
+      "sha256": "643e7b92e4e933868bf879e8dd81a62bcffae008f55efc9bb1338576e49b6684"
+    },
+    {
+      "path": "docs/infra/evidence/ltpp-sdr40-az1024/subset_summary.json",
+      "bytes": 1355,
+      "sha256": "00c2dc0a629d0224987921bfeb814858282edd37c778a87fe865188e67848d86"
+    },
+    {
+      "path": "docs/infra/evidence/ltpp-sdr40-az1024/table_dictionary.csv",
+      "bytes": 621,
+      "sha256": "fcfbf10d9f627815dbdffe207adb6cca2bdba150b94fc661502a919173f89fbb"
+    },
+    {
+      "path": "docs/infra/evidence/ltpp-sdr40-az1024/table_dictionary.jsonl",
+      "bytes": 861,
+      "sha256": "36f606e8ed85daa3a5e2e04774c0caa633cb68d8532f70993d81fdf50178231d"
+    }
+  ]
+}

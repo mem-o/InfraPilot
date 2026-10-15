@@ -43,6 +43,7 @@ class LocalStorage:
         self._lock = threading.RLock()
         self._conn = sqlite3.connect(self.db_path, check_same_thread=False)
         self._conn.row_factory = sqlite3.Row
+        self._conn.execute("PRAGMA foreign_keys=ON")
         self.initialize()
 
     def initialize(self) -> None:
@@ -152,6 +153,47 @@ class LocalStorage:
             SETTING_MONTHLY_BUDGET: self.get_setting_int(SETTING_MONTHLY_BUDGET, DEFAULT_MONTHLY_BUDGET),
             SETTING_RISK_THRESHOLD: self.get_setting_int(SETTING_RISK_THRESHOLD, DEFAULT_RISK_THRESHOLD),
         }
+
+    def _decision_snapshot(self, conn) -> dict:
+        """Called with one read/write transaction, never migrates infrastructure."""
+        from services.infra import schema
+        from services.infra.contracts import canonical_json, content_hash
+        from services.infra.repository import InfraRepository, LEGACY_TABLES
+        raw={r['key']:r['value'] for r in conn.execute('SELECT key,value FROM settings')}
+        settings={}
+        for name,default in ((SETTING_MONTHLY_BUDGET,DEFAULT_MONTHLY_BUDGET),(SETTING_RISK_THRESHOLD,DEFAULT_RISK_THRESHOLD)):
+            try: settings[name]=int(raw.get(name,default))
+            except (TypeError,ValueError): settings[name]=default
+        cutoff=(datetime.now()-timedelta(days=30)).strftime('%Y-%m-%d %H:%M:%S')
+        inspections=[dict(r) for r in conn.execute(
+            "SELECT * FROM inspections WHERE created_at>=? AND status='new' ORDER BY severity_score DESC,created_at DESC",(cutoff,))]
+        needs_migration=schema.current_version(conn)!=schema.VERSION
+        if needs_migration:
+            state={}
+            for table in LEGACY_TABLES:
+                rows=[dict(r) for r in conn.execute('SELECT * FROM '+table)]
+                state[table]=sorted(rows,key=canonical_json)
+            target_hash=content_hash(state)
+        else:
+            target_hash=InfraRepository(self.db_path)._snapshot_hash(conn)
+        return {'settings':settings,'inspections':inspections,'target_hash':target_hash,
+                'needs_migration':needs_migration,'cutoff':cutoff}
+
+    def decision_snapshot(self) -> dict:
+        """Bind displayed settings, 30-day/new records and whole-state hash.
+
+        A legacy-only database can still render its dashboard. Its preview hash
+        cannot dispatch until an explicit backup-first migration and redisplay.
+        """
+        with self._lock:
+            self._conn.execute('BEGIN')
+            try:
+                result=self._decision_snapshot(self._conn)
+                self._conn.commit()
+                return result
+            except BaseException:
+                self._conn.rollback()
+                raise
 
     @staticmethod
     def _to_json_text(value: Any) -> str:

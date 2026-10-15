@@ -1,0 +1,18 @@
+{
+  "document_id": "jtg5210-2018-verified-excerpts-v1",
+  "standard_id": "JTG 5210-2018",
+  "code": "JTG 5210",
+  "edition": "2018",
+  "title": "公路技术状况评定标准：受控核验摘录",
+  "source_uri": "https://xxgk.mot.gov.cn/2020/jigou/glj/202006/P020230330565298344924.pdf",
+  "source_kind": "official_pdf_manual_transcription",
+  "source_document_hash": "0aaf7e221fdd2ddb94e0b105ae0f7e161361dde21042c45220bbb0e3da3f47e4",
+  "is_fixture": false,
+  "verified_at": "2026-10-14T19:45:57+00:00",
+  "effective_date": "2019-05-01",
+  "applicability": {
+    "jurisdiction": "CN",
+    "asset_type": "road",
+    "component_type": "pavement"
+  }
+}

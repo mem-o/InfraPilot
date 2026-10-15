@@ -1,0 +1,18 @@
+{
+  "mapping_version": 1,
+  "source": {
+    "id": "synthetic-export-v1",
+    "kind": "simulated",
+    "dataset_version": "synthetic-fixture-v1-NOT-FHWA-DATA",
+    "uri": "urn:infrapilot:synthetic:ltpp-export-fixture",
+    "downloaded_at": "2026-10-12T10:00:00+00:00"
+  },
+  "primary_key": ["RECORD"],
+  "fields": {"asset_id": "SECTION", "observed_at": "OBSERVED"},
+  "date": {"precision": "day", "timezone": "+00:00", "convention": "start_of_day"},
+  "metrics": [
+    {"code": "iri", "value_field": "IRI", "unit_field": "IRI_UNIT", "target_unit": "m/km",
+     "raw_label_field": "DISTRESS", "severity_field": "SEVERITY"}
+  ],
+  "null_values": [""]
+}

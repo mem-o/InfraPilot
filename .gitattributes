@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Audited source extracts retain original bytes (including CSV CRLF) for SHA-256.
+docs/infra/evidence/ltpp-sdr40-az1024/* -text

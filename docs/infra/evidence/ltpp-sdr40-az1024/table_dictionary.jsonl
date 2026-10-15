@@ -1,0 +1,6 @@
+{"TABLENAME":"MON_HSS_VISIT_NO","DESCRIPTION":"Information related to each high speed survey site visit.","MODULENAME":"MON"}
+{"TABLENAME":"MON_HSS_RUN_NO","DESCRIPTION":"Identification of each high speed survey run made during each visit.","MODULENAME":"MON"}
+{"TABLENAME":"MON_HSS_PROFILE_SECTION","DESCRIPTION":"High Speed Survey section level profile computed parameters and statistics based on 150 mm interval data.","MODULENAME":"MON"}
+{"TABLENAME":"EXPERIMENT_SECTION","DESCRIPTION":"Contains the time history of changes in construction numbers, experiment designations, and reasons for these changes.","MODULENAME":"ALL"}
+{"TABLENAME":"RHB_IMP","DESCRIPTION":"Improvement data. (Data Sheet: Rehab 1)","MODULENAME":"RHB"}
+{"TABLENAME":"MNT_IMP","DESCRIPTION":"Basic information on types of maintenance during LTPP monitoring period.","MODULENAME":"MNT"}

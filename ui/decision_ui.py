@@ -1,4 +1,3 @@
-import datetime
 import tkinter as tk
 from tkinter import messagebox, ttk
 
@@ -8,7 +7,10 @@ from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from services.app_context import AppContext
 from services.ai_analysis import build_analysis_snapshot
 from services.decision_support import generate_maintenance_plans
-from services.dispatch_order import export_dispatch_order
+from services.dispatch_order import DEFAULT_DISPATCH_ORDER_DIR
+from services.decision_execution import issue_plan
+from services.infra.repository import InfraRepository
+from services.infra.contracts import content_hash
 from services.detection_service import localize_label
 from services.storage import SETTING_MONTHLY_BUDGET, SETTING_RISK_THRESHOLD
 from ui.ui_kit import UiManager
@@ -35,6 +37,8 @@ class DecisionMakerApp:
         self._standalone_ui_manager = None
         self._standalone_context = None
         self._plan_records = {}
+        self._plan_snapshot = None
+        self._plan_operation_ids = {}
         self._ai_analysis_window = None
 
     def _get_context(self):
@@ -292,11 +296,12 @@ class DecisionMakerApp:
 
         context = self._get_context()
         colors = self._get_ui_manager().colors
-        settings = context.storage.get_settings_snapshot()
+        self._plan_snapshot = context.storage.decision_snapshot()
+        settings = self._plan_snapshot["settings"]
         monthly_budget = settings[SETTING_MONTHLY_BUDGET]
         risk_threshold = settings[SETTING_RISK_THRESHOLD]
 
-        pending_inspections = context.storage.list_inspections(days=30, status="new")
+        pending_inspections = self._plan_snapshot["inspections"]
         recent_alerts = pending_inspections[:3]
         if not recent_alerts:
             self.warn_label.config(text="当前无待处理检测记录。", fg=colors["muted"])
@@ -328,6 +333,11 @@ class DecisionMakerApp:
 
         plan_rows = generate_maintenance_plans(pending_inspections, monthly_budget)
         self._plan_records = {item["plan_id"]: item for item in plan_rows if item["plan_id"] != "无方案"}
+        # Stable per displayed action, including restart after a failed export.
+        self._plan_operation_ids = {plan_id: "legacy-dispatch:" + content_hash({
+            "target_hash": self._plan_snapshot["target_hash"], "plan": plan,
+            "output_dir": str(DEFAULT_DISPATCH_ORDER_DIR.resolve()),
+        }) for plan_id, plan in self._plan_records.items()}
 
         for item in self.tree.get_children():
             self.tree.delete(item)
@@ -395,26 +405,47 @@ class DecisionMakerApp:
             return
 
         context = self._get_context()
-        issued_at = datetime.datetime.now()
-        decision_payload = {
-            "id": f"决策{issued_at.strftime('%Y%m%d%H%M%S%f')}",
-            "plan_id": plan["plan_id"],
-            "plan_name": plan["plan_name"],
-            "linked_inspection_ids": plan["linked_inspection_ids"],
-            "estimated_cost": plan["estimated_cost"],
-            "risk_reduction": plan["risk_reduction"],
-            "priority": plan["priority"],
-            "created_at": issued_at.strftime("%Y-%m-%d %H:%M:%S"),
-        }
+        if self._plan_snapshot is None:
+            self.refresh_dashboard()
+            return
+        if self._plan_snapshot["needs_migration"]:
+            if not messagebox.askyesno(
+                "业务数据库升级",
+                "首次下发需要增加事务与恢复记录。将先备份，再验证并升级数据库，保留历史记录。升级后方案会刷新，请重新确认下发。是否继续？",
+                parent=self.decisionUI,
+            ):
+                return
+            try:
+                migration = InfraRepository(context.storage.db_path).migrate()
+            except Exception as exc:
+                messagebox.showerror("升级失败", str(exc), parent=self.decisionUI)
+                return
+            self.refresh_dashboard()
+            messagebox.showinfo("升级完成", f"已备份：{migration.backup_path}\n方案已刷新，请重新选择并确认下发。", parent=self.decisionUI)
+            return
+        if not messagebox.askyesno(
+            "确认下发",
+            f"确认批准 {plan['plan_id']} {plan['plan_name']}？\n预计成本：{plan['estimated_cost']} 万。\n关联检测记录：{len(plan['linked_inspection_ids'])} 条。",
+            parent=self.decisionUI,
+        ):
+            return
         linked_inspections = self._linked_inspections_for_plan(plan)
         try:
-            decision_payload.update(export_dispatch_order(decision_payload, plan, linked_inspections))
-        except OSError as exc:
-            messagebox.showerror("下发失败", f"下发单生成失败：{exc}", parent=self.decisionUI)
+            receipt = issue_plan(
+                context.storage, plan, linked_inspections, DEFAULT_DISPATCH_ORDER_DIR,
+                operation_id=self._plan_operation_ids[plan_id],
+                expected_hash=self._plan_snapshot["target_hash"],
+            )
+        except Exception as exc:
+            messagebox.showerror("下发失败", f"下发未完成：{exc}", parent=self.decisionUI)
+            if isinstance(exc, ValueError):
+                self.refresh_dashboard()
             return
-
-        decision = context.storage.save_decision(decision_payload)
-        affected_count = context.storage.mark_inspections_status(plan["linked_inspection_ids"], "approved")
+        if receipt["state"] != "committed":
+            messagebox.showerror("下发待核对", receipt.get("reason", "请核对恢复记录和下发单，再处理该方案。"), parent=self.decisionUI)
+            return
+        decision = receipt["decision"]
+        affected_count = receipt["affected_count"]
 
         messagebox.showinfo(
             "批准成功",
@@ -456,7 +487,7 @@ class DecisionMakerApp:
             return []
         return [
             item
-            for item in self._get_context().storage.list_inspections(days=30, status="new")
+            for item in (self._plan_snapshot or {}).get("inspections", [])
             if item.get("id") in linked_ids
         ]
 

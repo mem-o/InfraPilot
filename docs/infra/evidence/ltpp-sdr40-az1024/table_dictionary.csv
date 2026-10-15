@@ -1,0 +1,7 @@
+TABLENAME,DESCRIPTION,MODULENAME
+MON_HSS_VISIT_NO,Information related to each high speed survey site visit.,MON
+MON_HSS_RUN_NO,Identification of each high speed survey run made during each visit.,MON
+MON_HSS_PROFILE_SECTION,High Speed Survey section level profile computed parameters and statistics based on 150 mm interval data.,MON
+EXPERIMENT_SECTION,"Contains the time history of changes in construction numbers, experiment designations, and reasons for these changes.",ALL
+RHB_IMP,Improvement data. (Data Sheet: Rehab 1),RHB
+MNT_IMP,Basic information on types of maintenance during LTPP monitoring period.,MNT

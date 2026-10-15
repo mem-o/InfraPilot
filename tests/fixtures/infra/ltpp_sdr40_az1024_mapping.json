@@ -1,0 +1,162 @@
+{
+  "mapping_version": 1,
+  "source": {
+    "id": "ltpp-sdr40-state4-shrp1024-original-runs-v1",
+    "kind": "ltpp",
+    "dataset_version": "SDR40; access-parser==0.0.6 exact joined run export v1",
+    "uri": "https://infopave.fhwa.dot.gov/Data/StandardDataRelease/",
+    "download_date": "2026-10-14",
+    "original_archives": [
+      {
+        "label": "SDR40 - MAINT_REHAB.zip",
+        "path": "maint.zip",
+        "url": "https://du993ylnpbddg.cloudfront.net/SDR/40/By_Volume/Pavement%20Structure%20and%20Construction/SDR40%20-%20MAINT_REHAB.zip",
+        "official_link_resolver": "https://infopave.fhwa.dot.gov/DownloadTracker/SDR/Volume/3306",
+        "bytes": 1289577,
+        "sha256": "b35569b14782fddc203bf21b4892273249d1a21b19090b9c70123413481263db",
+        "version": "SDR40"
+      },
+      {
+        "label": "SDR40 - MONITORING.zip",
+        "path": "monitor.zip",
+        "url": "https://du993ylnpbddg.cloudfront.net/SDR/40/By_Volume/Performance/SDR40%20-%20MONITORING.zip",
+        "official_link_resolver": "https://infopave.fhwa.dot.gov/DownloadTracker/SDR/Volume/3376",
+        "bytes": 23300672,
+        "sha256": "8ea83ee989bad7ca5871cb7df7ab797276404ec2eed56a3c29aba99ce3a70a44",
+        "version": "SDR40"
+      },
+      {
+        "label": "SDR40 - ADMINISTRATION.zip",
+        "path": "admin.zip",
+        "url": "https://du993ylnpbddg.cloudfront.net/SDR/40/By_Volume/Climate/SDR40%20-%20ADMINISTRATION.zip",
+        "official_link_resolver": "https://infopave.fhwa.dot.gov/DownloadTracker/SDR/Volume/3323",
+        "bytes": 2400213,
+        "sha256": "15c2f1278dcf61e93253e4c0d54d9c5899f9eb3a1c668814a47f15efad3204b4",
+        "version": "SDR40"
+      }
+    ]
+  },
+  "primary_key": [
+    "VISIT_NO",
+    "RUN_NUMBER"
+  ],
+  "fields": {
+    "asset_id": "SHRP_ID",
+    "observed_at": "START_DATE",
+    "recorded_at": "LOAD_DATE",
+    "survey_batch_id": "VISIT_NO"
+  },
+  "component": {
+    "id_field": "SHRP_ID",
+    "type": "pavement"
+  },
+  "date": {
+    "precision": "day",
+    "timezone": "+00:00",
+    "convention": "start_of_day",
+    "format": "%Y-%m-%d %H:%M:%S",
+    "timezone_basis": "Timezone not supplied by selected source; UTC anchor for day ordering only. Source START_TIME retained separately."
+  },
+  "recorded_date": {
+    "precision": "second",
+    "timezone": "+00:00",
+    "convention": "as_recorded",
+    "format": "%Y-%m-%d %H:%M:%S",
+    "timezone_basis": "LOAD_DATE timezone unknown; explicit UTC anchoring convention, not verified source UTC."
+  },
+  "metrics": [
+    {
+      "code": "iri",
+      "value_field": "MRI",
+      "unit_field": "IRI_UNIT",
+      "target_unit": "m/km"
+    },
+    {
+      "code": "iri_left_wheel_path",
+      "value_field": "IRI_LEFT_WHEEL_PATH",
+      "unit_field": "IRI_UNIT",
+      "target_unit": "m/km"
+    },
+    {
+      "code": "iri_right_wheel_path",
+      "value_field": "IRI_RIGHT_WHEEL_PATH",
+      "unit_field": "IRI_UNIT",
+      "target_unit": "m/km"
+    },
+    {
+      "code": "iri_center_lane",
+      "value_field": "IRI_CENTER_LANE",
+      "unit_field": "IRI_UNIT",
+      "target_unit": "m/km"
+    }
+  ],
+  "null_values": [
+    ""
+  ],
+  "quality": {
+    "fields": [
+      "PROFILE_RECORD_STATUS",
+      "RUN_RECORD_STATUS",
+      "VISIT_RECORD_STATUS"
+    ],
+    "valid_values": [
+      "E"
+    ],
+    "basis": "Project QC acceptance policy: all three source status codes E. FHWA IMS May2021 guide explicitly warns E is not an error-free guarantee; no JTG survey compliance asserted."
+  },
+  "preserve_fields": [
+    "STATE_CODE",
+    "SHRP_ID",
+    "CONSTRUCTION_NO",
+    "VISIT_NO",
+    "RUN_NUMBER",
+    "START_TIME",
+    "VISIT_DATE",
+    "SOURCE_TABLE",
+    "SOURCE_PK",
+    "PROFILE_RECORD_STATUS",
+    "RUN_RECORD_STATUS",
+    "VISIT_RECORD_STATUS",
+    "SURVEY_LENGTH",
+    "AVERAGE_SPEED",
+    "SURFACE_CONDITION",
+    "SURFACE_FINISH_TYPE"
+  ],
+  "method": "LTPP-MON_HSS_PROFILE_SECTION-repeat-run",
+  "method_version": "SDR40",
+  "history": {
+    "file": "maintenance_events_joined.jsonl",
+    "primary_key": [
+      "SOURCE_TABLE",
+      "STATE_CODE",
+      "SHRP_ID",
+      "IMP_DATE",
+      "IMP_TYPE"
+    ],
+    "fields": {
+      "asset_id": "SHRP_ID",
+      "component_id": "SHRP_ID",
+      "action": "IMP_TYPE_DESCRIPTION",
+      "performed_at": "IMP_DATE"
+    },
+    "date": {
+      "precision": "day",
+      "timezone": "+00:00",
+      "convention": "start_of_day",
+      "format": "%Y-%m-%d %H:%M:%S",
+      "precision_basis": "Source exact precision not supplied; as-recorded day anchor, may be approximate"
+    },
+    "preserve_fields": [
+      "SOURCE_TABLE",
+      "SOURCE_PK",
+      "STATE_CODE",
+      "SHRP_ID",
+      "CONSTRUCTION_NO",
+      "IMP_TYPE",
+      "RECORD_STATUS",
+      "DATA_AVAIL_IMS",
+      "DATE_PRECISION",
+      "COVERAGE_COMPLETENESS"
+    ]
+  }
+}

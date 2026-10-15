@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "scope": "Selected manually verified excerpts only; formulas linearized, selected table rows carry explicit headers and notes. Not full-book OCR or an arithmetic/evaluation fixture. Source pages were inspected directly; no answer-key file is indexed.",
+  "pages": [
+    {
+      "page": 7,
+      "printed_page": "1",
+      "section": "1.0.1",
+      "text": "为客观评定公路技术状况，促进公路技术状况检测评定工作的科学化和规范化，制定本标准。",
+      "text_sha256": "069da615c74da5863c1b8cfc9337e41c432adfab13cfb7e35dc088284f1f674e",
+      "verified": true,
+      "verification": {
+        "reviewer": "T13 integration coordinator, 2026-10-14",
+        "method": "visual_against_official_pdf",
+        "page_image_sha256": "9af6cf660dc0f72916864af31eaff3fe75313a71d7e6152003d6424da9383f6b"
+      },
+      "content_kind": "normative"
+    },
+    {
+      "page": 7,
+      "printed_page": "1",
+      "section": "1.0.2",
+      "text": "本标准适用于各等级公路。",
+      "text_sha256": "abc521a2a0ff5b0e0fd45fd065c11d68d2d1f379f98b2568567d5ebfdb5d1229",
+      "verified": true,
+      "verification": {
+        "reviewer": "T13 integration coordinator, 2026-10-14",
+        "method": "visual_against_official_pdf",
+        "page_image_sha256": "9af6cf660dc0f72916864af31eaff3fe75313a71d7e6152003d6424da9383f6b"
+      },
+      "content_kind": "normative"
+    },
+    {
+      "page": 7,
+      "printed_page": "1",
+      "section": "1.0.3",
+      "text": "公路技术状况检测评定工作，应遵循客观、科学和高效的原则，采用先进可靠的检测和评价手段。",
+      "text_sha256": "2bbc63645fc5f902f0674f5a96f45367790d8337809d362825e26254b12a7606",
+      "verified": true,
+      "verification": {
+        "reviewer": "T13 integration coordinator, 2026-10-14",
+        "method": "visual_against_official_pdf",
+        "page_image_sha256": "9af6cf660dc0f72916864af31eaff3fe75313a71d7e6152003d6424da9383f6b"
+      },
+      "content_kind": "normative"
+    },
+    {
+      "page": 9,
+      "printed_page": "3",
+      "section": "3.0.1",
+      "text": "公路技术状况评定应采用公路技术状况指数MQI和相应分项指标：路基技术状况指数SCI、路面技术状况指数PQI、桥隧构造物技术状况指数BCI和沿线设施技术状况指数TCI。",
+      "text_sha256": "18d389e5b6893cd82b4724c0cec9f7c763d265818e58fdde42575b7f335caa9f",
+      "verified": true,
+      "verification": {
+        "reviewer": "T13 integration coordinator, 2026-10-14",
+        "method": "visual_against_official_pdf",
+        "page_image_sha256": "2d8a950654af50d02bd2e16baa98ae4665c5a369796871bc93d68d5005f5a4e2"
+      },
+      "content_kind": "normative"
+    },
+    {
+      "page": 9,
+      "printed_page": "3",
+      "section": "3.0.3",
+      "text": "公路技术状况指数MQI和相应分项指标值域为0～100。",
+      "text_sha256": "1064a0fff82870ecf29d1dbda30c4af666ccdf8bff22ea0956cbdff4d29e52e8",
+      "verified": true,
+      "verification": {
+        "reviewer": "T13 integration coordinator, 2026-10-14",
+        "method": "visual_against_official_pdf",
+        "page_image_sha256": "2d8a950654af50d02bd2e16baa98ae4665c5a369796871bc93d68d5005f5a4e2"
+      },
+      "content_kind": "normative"
+    },
+    {
+      "page": 11,
+      "printed_page": "5",
+      "section": "4.0.1",
+      "text": "公路技术状况应分为优、良、中、次、差五个等级。表4.0.1，评定指标MQI：优≥90；良≥80且<90；中≥70且<80；次≥60且<70；差<60。",
+      "text_sha256": "dbdb94562c5a3a961b2406f0002dbbbd8745d69c1c3b39661eed651e5913b22d",
+      "verified": true,
+      "verification": {
+        "reviewer": "T13 integration coordinator, 2026-10-14",
+        "method": "visual_against_official_pdf",
+        "page_image_sha256": "c63d5b0e5599abd5a7c42843abb728788f23cf5a469097a75cd81d479b0c74d8"
+      },
+      "content_kind": "table"
+    },
+    {
+      "page": 11,
+      "printed_page": "5",
+      "section": "表4.0.2注1",
+      "text": "表4.0.2公路技术状况分项指标等级划分标准，注1：高速公路路面损坏状况指数PCI等级划分标准，“优”应为PCI≥92，“良”应为80≤PCI<92，其他保持不变。",
+      "text_sha256": "385cd78db32f1194fed319ff576c1556e7fec568a227eeb937e711cdf3120a00",
+      "verified": true,
+      "verification": {
+        "reviewer": "T13 integration coordinator, 2026-10-14",
+        "method": "visual_against_official_pdf",
+        "page_image_sha256": "c63d5b0e5599abd5a7c42843abb728788f23cf5a469097a75cd81d479b0c74d8"
+      },
+      "content_kind": "table"
+    },
+    {
+      "page": 11,
+      "printed_page": "5",
+      "section": "表4.0.2注2",
+      "text": "表4.0.2公路技术状况分项指标等级划分标准，注2：水泥混凝土路面行驶质量指数RQI等级划分标准，“优”应为RQI≥88，“良”应为80≤RQI<88，其他保持不变。",
+      "text_sha256": "b58e3a6a187e1f56019526f81cc977a1cb7ec7745acb311628e0b6daa66fc070",
+      "verified": true,
+      "verification": {
+        "reviewer": "T13 integration coordinator, 2026-10-14",
+        "method": "visual_against_official_pdf",
+        "page_image_sha256": "c63d5b0e5599abd5a7c42843abb728788f23cf5a469097a75cd81d479b0c74d8"
+      },
+      "content_kind": "table"
+    },
+    {
+      "page": 17,
+      "printed_page": "11",
+      "section": "6.1.2",
+      "text": "公路技术状况检测与调查应以1000m路段长度为基本检测（或调查）单元。在路面类型、交通量、路面宽度和养管单位等变化处，检测（或调查）单元的长度可不受此规定限制。",
+      "text_sha256": "a6633fa280dc83987e9222f62edf6e6d643af3e1ec8d43ca4e4d7b21bffd02ac",
+      "verified": true,
+      "verification": {
+        "reviewer": "T13 integration coordinator, 2026-10-14",
+        "method": "visual_against_official_pdf",
+        "page_image_sha256": "0ecfee59b69190bee7cdb3f3c63f7520422ffcc9abea4b5e24f260431adc0df7"
+      },
+      "content_kind": "normative"
+    },
+    {
+      "page": 17,
+      "printed_page": "11",
+      "section": "6.1.3",
+      "text": "公路技术状况检测与调查应按上行（桩号递增方向）和下行（桩号递减方向）两个方向分别实施，二、三、四级公路可不分上下行检测与调查。",
+      "text_sha256": "58542244b79fc735cf43fd81521e38eb72c795d60c688a08070c45a7cd723b5d",
+      "verified": true,
+      "verification": {
+        "reviewer": "T13 integration coordinator, 2026-10-14",
+        "method": "visual_against_official_pdf",
+        "page_image_sha256": "0ecfee59b69190bee7cdb3f3c63f7520422ffcc9abea4b5e24f260431adc0df7"
+      },
+      "content_kind": "normative"
+    },
+    {
+      "page": 18,
+      "printed_page": "12",
+      "section": "6.3.3",
+      "text": "路面技术状况检测应采用自动化检测设备。每个检测方向应至少检测一个主要行车道。二、三、四级公路路面技术状况检测宜选择技术状况相对较差的方向。",
+      "text_sha256": "f37461ab8c2f2c60dc6af32224c94baf51e5889941a802ea48f364f90cb95278",
+      "verified": true,
+      "verification": {
+        "reviewer": "T13 integration coordinator, 2026-10-14",
+        "method": "visual_against_official_pdf",
+        "page_image_sha256": "dd9659b720f7308d690b2ca3e545e64a3b3efe7fcad9b4119ce1b4e86eb19dfb"
+      },
+      "content_kind": "normative"
+    },
+    {
+      "page": 18,
+      "printed_page": "12",
+      "section": "6.3.5",
+      "text": "路面平整度自动化检测应满足：1 应采用断面类检测设备。2 检测指标应为国际平整度指数IRI，每10m应计算1个统计值。3 超出设备有效速度或有效加速度范围的检测数据应为无效数据。",
+      "text_sha256": "69cfc28640ef6875b01e5a6be8ed8d3250565dc1a835db69b44eaff7a7de408a",
+      "verified": true,
+      "verification": {
+        "reviewer": "T13 integration coordinator, 2026-10-14",
+        "method": "visual_against_official_pdf",
+        "page_image_sha256": "dd9659b720f7308d690b2ca3e545e64a3b3efe7fcad9b4119ce1b4e86eb19dfb"
+      },
+      "content_kind": "normative"
+    },
+    {
+      "page": 19,
+      "printed_page": "13",
+      "section": "6.4.1第1款",
+      "text": "路面损坏人工调查：人工调查的路面损坏类型应满足本标准第5.2节和第5.3节的规定。同一位置存在多类路面损坏时，应计权重最大的损坏。",
+      "text_sha256": "6abfa53381a23f499d18f7af8893948d24e37595a7528eaf073ff940f8cdccd8",
+      "verified": true,
+      "verification": {
+        "reviewer": "T13 integration coordinator, 2026-10-14",
+        "method": "visual_against_official_pdf",
+        "page_image_sha256": "817c94df780122c0a3bb90325a4386d68b527b19d31c0bde52cfd6e5dcd63614"
+      },
+      "content_kind": "normative"
+    },
+    {
+      "page": 19,
+      "printed_page": "13",
+      "section": "6.4.1第3款",
+      "text": "路面损坏人工调查应包含所有行车道，紧急停车带应按路肩处理。沥青路面和水泥混凝土路面损坏调查表的格式见本标准附录A表A-2、表A-3。",
+      "text_sha256": "f845c5229e901f3bc1e1fcf7f311e66678491755cb20aeb82d92fcbb53e4d952",
+      "verified": true,
+      "verification": {
+        "reviewer": "T13 integration coordinator, 2026-10-14",
+        "method": "visual_against_official_pdf",
+        "page_image_sha256": "817c94df780122c0a3bb90325a4386d68b527b19d31c0bde52cfd6e5dcd63614"
+      },
+      "content_kind": "normative"
+    },
+    {
+      "page": 22,
+      "printed_page": "16",
+      "section": "7.2.6",
+      "text": "MQI及各级分项指标评价结果应保留两位小数。",
+      "text_sha256": "55ebc28ffbe26aced95d60f05d8b4f9296e9948cd266c804848f25b33b8b1b26",
+      "verified": true,
+      "verification": {
+        "reviewer": "T13 integration coordinator, 2026-10-14",
+        "method": "visual_against_official_pdf",
+        "page_image_sha256": "3ec634c3a7a88cf0c33e18b30a268a9fe088e9769e8f3113ac77a14a8481d3bb"
+      },
+      "content_kind": "normative"
+    },
+    {
+      "page": 23,
+      "printed_page": "17",
+      "section": "表7.4.3注；7.4.4",
+      "text": "表7.4.3 PQI各分项指标权重，局部摘录：高速公路、一级公路，沥青路面和水泥混凝土路面的SRI(PWI)权重均为0.10；二、三、四级公路对应列为“—”。表注：采用式(7.4.3)计算PQI时，路面抗滑性能指数SRI和路面磨耗指数PWI应二者取一。7.4.4：路面结构强度指数PSSI应依据抽检数据单独评定，不参与PQI计算。",
+      "text_sha256": "00845d33588ac26bdfd769893baf645497d3bff505b2b762b4fce12445b9cc4e",
+      "verified": true,
+      "verification": {
+        "reviewer": "T13 integration coordinator, 2026-10-14",
+        "method": "visual_against_official_pdf",
+        "page_image_sha256": "e96d080c9210b4836660a554b13471c9ceab904dcdadf17d8d2942aa43a31400"
+      },
+      "content_kind": "table"
+    },
+    {
+      "page": 24,
+      "printed_page": "18",
+      "section": "7.4.5；式7.4.5-1",
+      "text": "7.4.5 路面损坏状况指数PCI：PCI = 100 - a0 × DR^a1（式7.4.5-1）；DR = 100 × (Σ(i=1..i0) wi × Ai) / A（式7.4.5-2）。DR为路面破损率(%)。a0：沥青路面15.00，水泥混凝土路面10.66；a1：沥青路面0.412，水泥混凝土路面0.461。Ai为第i类路面损坏的累计面积(m²)；A为路面检测或调查面积(m²)；wi为第i类路面损坏的权重或换算系数，见表7.4.5-1、表7.4.5-2。i为路面损坏类型，包括损坏程度（轻、中、重）；i0为损坏类型总数，沥青路面取21，水泥混凝土路面取20。",
+      "text_sha256": "d68c387e1413645fc4383fc7b9e98b16c8491a702b9970862d3838b61b3f590f",
+      "verified": true,
+      "verification": {
+        "reviewer": "T13 integration coordinator, 2026-10-14",
+        "method": "visual_against_official_pdf",
+        "page_image_sha256": "6f24fbd65173458defd378f3032d484a7e76b7e8c5b1d39b7159bf7831d26643"
+      },
+      "content_kind": "formula"
+    },
+    {
+      "page": 24,
+      "printed_page": "18",
+      "section": "表7.4.5-1纵向裂缝行",
+      "text": "表7.4.5-1 沥青路面损坏类型、权重及换算系数，局部行摘录。表头：类型i；损坏名称；损坏程度；计量单位(m²)；权重wi（人工调查）；换算系数wi（自动化检测）。纵向裂缝：类型6，轻，计量为长度×0.2m，人工权重0.6，自动化换算系数2.0；类型7，重，计量为长度×0.2m，人工权重1.0，自动化换算系数2.0。表注适用于修补行：人工调查条状修补长度(m)乘以影响宽度0.2m换算面积；自动化块状修补换算系数0.1、条状修补0.2。",
+      "text_sha256": "9b46407a1d77549ac15703e0f42b9fbf671e3e3d405b18b6c5c4f889ac93b0e2",
+      "verified": true,
+      "verification": {
+        "reviewer": "T13 integration coordinator, 2026-10-14",
+        "method": "visual_against_official_pdf",
+        "page_image_sha256": "6f24fbd65173458defd378f3032d484a7e76b7e8c5b1d39b7159bf7831d26643"
+      },
+      "content_kind": "table"
+    },
+    {
+      "page": 25,
+      "printed_page": "19",
+      "section": "表7.4.5-2裂缝中度行",
+      "text": "表7.4.5-2 水泥混凝土路面损坏类型、权重及换算系数，局部行摘录。表头：类型i；损坏名称；损坏程度；计量单位(m²)；权重wi（人工调查）；换算系数wi（自动化检测）。裂缝：类型3轻，人工权重0.6；类型4中，人工权重0.8；类型5重，人工权重1.0。三行计量均为长度×1.0m，自动化换算系数均为10。表注适用于修补行：人工调查条状修补长度(m)乘以影响宽度0.2m换算面积；自动化块状修补换算系数0.1、条状修补0.2。",
+      "text_sha256": "2cb2bdd4257cf00d596abaaf98d57463d3839e90d89ee6057f2fbdd373d95043",
+      "verified": true,
+      "verification": {
+        "reviewer": "T13 integration coordinator, 2026-10-14",
+        "method": "visual_against_official_pdf",
+        "page_image_sha256": "392b7b303b3a6fd002746123d84f052ea016d1c319429d55fbcb952d8cdcb641"
+      },
+      "content_kind": "table"
+    },
+    {
+      "page": 25,
+      "printed_page": "19",
+      "section": "7.4.6",
+      "text": "自动化检测时，Ai = 0.01 × GNi（式7.4.6）。Ai为第i类路面损坏的累计面积(m²，定义见7.4.5)；GNi为含有第i类路面损坏的网格数；0.01为面积换算系数，一个网格的标准尺寸为0.1m×0.1m。",
+      "text_sha256": "7cd01446b757a66536b60bae389a3266f65f8b5ddbc14c99a2afd0897b40914d",
+      "verified": true,
+      "verification": {
+        "reviewer": "T13 integration coordinator, 2026-10-14",
+        "method": "visual_against_official_pdf",
+        "page_image_sha256": "392b7b303b3a6fd002746123d84f052ea016d1c319429d55fbcb952d8cdcb641"
+      },
+      "content_kind": "formula"
+    },
+    {
+      "page": 25,
+      "printed_page": "19",
+      "section": "7.4.7",
+      "text": "路面行驶质量指数RQI：RQI = 100 / (1 + a0 × exp(a1 × IRI))（式7.4.7）。IRI为国际平整度指数(m/km)。a0：高速公路和一级公路采用0.026，其他等级公路采用0.0185；a1：高速公路和一级公路采用0.65，其他等级公路采用0.58。",
+      "text_sha256": "a5f50f3279f0b8a80cedabe964b845fd2f0d41b90a2ad880e46d2b41edc76913",
+      "verified": true,
+      "verification": {
+        "reviewer": "T13 integration coordinator, 2026-10-14",
+        "method": "visual_against_official_pdf",
+        "page_image_sha256": "392b7b303b3a6fd002746123d84f052ea016d1c319429d55fbcb952d8cdcb641"
+      },
+      "content_kind": "formula"
+    },
+    {
+      "page": 52,
+      "printed_page": "48",
+      "section": "条文说明7.4.8",
+      "text": "条文说明7.4.8，局部摘录：表7.4.5-1中的路面车辙损坏适用于人工调查。高速公路和一级公路路面车辙采用自动化设备检测，路面车辙深度指数RDI单独评定，表7.4.5-1中的路面车辙损坏不再重复计算。",
+      "text_sha256": "89d5cff1d22a2b73c07e096e96ade27c52c9e1d407cf9366fe0e7e502d59bfa8",
+      "verified": true,
+      "verification": {
+        "reviewer": "T13 integration coordinator, 2026-10-14",
+        "method": "visual_against_official_pdf",
+        "page_image_sha256": "766ef80f763be54dea3970a700e5f71a85ece589323316319d4319a511ac67fd"
+      },
+      "content_kind": "commentary"
+    }
+  ]
+}

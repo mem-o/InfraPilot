@@ -1,4 +1,5 @@
 import unittest
+import tempfile
 from pathlib import Path
 
 from app_config import BRIDGE_DISPLAY_CONF, ROAD_DISPLAY_CONF
@@ -103,9 +104,9 @@ class DetectionSummaryTests(unittest.TestCase):
 
 class StorageTests(unittest.TestCase):
     def test_settings_and_approval_flow(self):
-        db_path = Path(__file__).resolve().parent / "test_storage.sqlite3"
-        if db_path.exists():
-            db_path.unlink()
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        db_path = Path(temporary.name) / "test_storage.sqlite3"
 
         storage = LocalStorage(db_path)
         try:

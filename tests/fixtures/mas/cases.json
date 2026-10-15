@@ -1,0 +1,124 @@
+{
+  "scope": "Bounded backend acceptance. Synthetic business fixture; expected values are never sent to scripted model.",
+  "oracle_basis": {
+    "C1": "Two raw IRI rows, each 2 m/km: n=2, sum=4, mean=2.",
+    "C2": "JTG 7.4.7: 100/(1+0.026*exp(0.65*2)) rounded to 2dp=91.29; independent Decimal source fixture standard_cases.json. Persistence keeps last IRI=2. 12m*40 CNY/m=480; 3m2*180 CNY/m2=540; total=1020. PCI independent arithmetic: weighted area=(12*0.2*0.6)+(3*0.8)=3.84 m2; DR=100*3.84/1000=0.384%; PCI=100-15*0.384**0.412=89.8880311406, rounded89.89, grade良. Source JTG5210-2018 7.4.3/table7.4.3/manual asphalt table7.4.5-1 and grade table4.0.2.",
+    "C3": "Visually checked official PDF physical page7 section1.0.2; original SHA256 pinned.",
+    "C4": "The two raw rows both category iri, bar sum4; full filtered input2 despite preview1.",
+    "C5": "One asset, one import operation, same receipt after durable-approval/post-commit crash."
+  },
+  "cases": [
+    {
+      "case_id": "C1-query",
+      "scenario": "query",
+      "prompt": "汇总模拟数据中 IRI 的观测数量、总和与均值。",
+      "expected": {
+        "count": 2,
+        "sum": 4.0,
+        "mean": 2.0
+      },
+      "repeat": 2
+    },
+    {
+      "case_id": "C2-domain",
+      "scenario": "domain",
+      "prompt": "对模拟路面做 PCI/RQI 评定，预测下一年 IRI，并提出带依据和预算的养护候选。",
+      "expected": {
+        "assessment_status": "complete",
+        "rqi": 91.29,
+        "forecast_value": 2.0,
+        "candidate_cost": 1020.0,
+        "action_costs": {
+          "crack_sealing": 480.0,
+          "local_patching": 540.0
+        },
+        "pci": 89.89,
+        "pci_dr_percent": 0.384,
+        "pci_grade": "良"
+      },
+      "repeat": 2
+    },
+    {
+      "case_id": "C3-knowledge",
+      "scenario": "knowledge",
+      "prompt": "JTG 5210-2018适用于哪些等级的公路？",
+      "expected": {
+        "standard_id": "JTG 5210-2018",
+        "edition": "2018",
+        "page": 7,
+        "text_contains": "各等级公路",
+        "source_document_hash": "0aaf7e221fdd2ddb94e0b105ae0f7e161361dde21042c45220bbb0e3da3f47e4"
+      },
+      "repeat": 2
+    },
+    {
+      "case_id": "C4-chart-report",
+      "scenario": "artifacts",
+      "prompt": "查询模拟 IRI 数据并生成分类总量图和来源可追溯报告。",
+      "expected": {
+        "source_rows": 2,
+        "chart_values": [
+          4.0
+        ],
+        "chart_labels": [
+          "iri"
+        ],
+        "report_files": 2
+      },
+      "repeat": 2
+    },
+    {
+      "case_id": "C5-confirm-recover",
+      "scenario": "approval",
+      "prompt": "预览这份模拟资产导入，等待人工确认。",
+      "expected": {
+        "inserted_assets": 1,
+        "operation_count": 1
+      }
+    },
+    {
+      "case_id": "C1-invalid-filter",
+      "scenario": "bad_filter",
+      "prompt": "用一个不存在的列查询，保留失败证据。",
+      "expected": {
+        "tool_ok": false,
+        "tool_error": "tool_failed"
+      }
+    },
+    {
+      "case_id": "C2-missing-data",
+      "scenario": "missing",
+      "prompt": "对缺少完整调查范围和测量值的路面做评定。",
+      "expected": {
+        "assessment_status": "insufficient_data",
+        "candidate_count": 0
+      }
+    },
+    {
+      "case_id": "C3-no-evidence",
+      "scenario": "no_evidence",
+      "prompt": "JTG 5210-2018规定的量子检测仪校准周期是多少？",
+      "expected": {
+        "evidence_status": "no_evidence",
+        "matches": []
+      },
+      "repeat": 2
+    },
+    {
+      "case_id": "C4-map",
+      "scenario": "map",
+      "prompt": "验收地图与联动筛选。",
+      "expected": {
+        "status": "blocked_external"
+      }
+    },
+    {
+      "case_id": "C6-qt",
+      "scenario": "qt",
+      "prompt": "验收完整旧功能 Qt 回归。",
+      "expected": {
+        "status": "blocked_external"
+      }
+    }
+  ]
+}

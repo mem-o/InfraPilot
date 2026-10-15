@@ -1,0 +1,6 @@
+RECORD,SECTION,OBSERVED,IRI,IRI_UNIT,DISTRESS,SEVERITY
+r1,SYNTHETIC-A,2024-01-15,2.4,m/km,Longitudinal fatigue crack,low
+r2,SYNTHETIC-A,2025-01-15,100,in/mile,Transverse joint crack,high
+r3,SYNTHETIC-A,2026-01-15,,m/km,Raveling,unknown
+r4,SYNTHETIC-B,2024-01-15,5,bananas,Pothole,medium
+r1,SYNTHETIC-A,2024-01-15,2.4,m/km,Longitudinal fatigue crack,low

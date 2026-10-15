@@ -1,0 +1,86 @@
+FIELD_ORDER,TABLENAME,FIELDNAME,DATA_TYPE,DATASHEET,DESCRIPTION,CODETYPE,UNITS,ITEM,PROTOCOL,FIELD_KEY
+1,EXPERIMENT_SECTION,STATE_CODE,NUMBER(2),,Numerical code for state or province. U.S. codes are consistent with Federal Information Processing Standards.,STATE_PROVINCE,,,,PK
+2,EXPERIMENT_SECTION,SHRP_ID,VARCHAR2(4),,Test section identification number assigned by LTPP program. Must be combined with STATE_CODE to be unique.,,,,,PK
+3,EXPERIMENT_SECTION,CONSTRUCTION_NO,NUMBER(2),,Event number used to relate changes in pavement structure with other time dependent data elements. This field is set to 1 when a test section is initially accepted into LTPP and is incremented with each change to the layer structure.,,,,,PK
+4,EXPERIMENT_SECTION,CN_ASSIGN_DATE,DATE,,"The assignment date for the beginning of a construction event. It is equal to acceptance date when a test section is first included in LTPP, i.e. CONSTRUCTION_NO = 1.",,,,,NN
+5,EXPERIMENT_SECTION,CN_CHANGE_REASON,VARCHAR2(30),,IMP_TYPE rehabilitation and maintenance activity codes that caused the change in Construction Number (CONSTRUCTION_NO).,MAINT_WORK,,,,
+6,EXPERIMENT_SECTION,RECORD_STATUS,VARCHAR2(1),,A code indicating the general quality of the data.,,,,,NN
+7,EXPERIMENT_SECTION,GPS_SPS,VARCHAR2(1),,Code indicating if the section is a GPS or SPS section.,GPS_SPS,,,,NN
+8,EXPERIMENT_SECTION,EXPERIMENT_NO,VARCHAR2(3),,Code indicating to which LTPP experiment the pavement section is assigned.,EXPERIMENT,,,,NN
+9,EXPERIMENT_SECTION,STATUS,VARCHAR2(2),,Code indicating the status of a section for a given construction event.,STATUS,,,,
+10,EXPERIMENT_SECTION,ASSIGN_DATE,DATE,,Date when a test section was assigned to the LTPP experiment. The experiment designation for a test section is the combination of EXPERIMENT_NO and GPS_SPS fields in the record.,,,,,NN
+11,EXPERIMENT_SECTION,DEASSIGN_DATE,DATE,,Date when a test section changed to another experiment or was placed in out of study status in the LTPP program (status = O).,,,,,
+12,EXPERIMENT_SECTION,SEAS_ID,VARCHAR2(1),,State specific seasonal identification code.,,,,,
+13,EXPERIMENT_SECTION,SUPPLEMENTAL,VARCHAR2(1),,A marker to identify state supplemental sections.,,,,,
+14,EXPERIMENT_SECTION,EXP_SECT_RS,VARCHAR2(1),,RECORD_STATUS for EXPERIMENT_SECTION table.,,,,,
+15,EXPERIMENT_SECTION,BASIC_INFO_RS,VARCHAR2(1),,RECORD_STATUS from minimum RECORD_STATUS for selected BASIC_INFO tables.,,,,,
+16,EXPERIMENT_SECTION,PAV_STRUCT_RS,VARCHAR2(1),,"RECORD_STATUS from minimum RECORD_STATUS of all layers for TST_L05B for this SHRP_ID, STATE_CODE, and CONSTRUCTION_NO.",,,,,
+17,EXPERIMENT_SECTION,TRAFFIC_RS,VARCHAR2(1),,RECORD_STATUS  from maximum RECORD_STATUS  for selected monitoring traffic tables.,,,,,
+18,EXPERIMENT_SECTION,CLIMATIC_RS,VARCHAR2(1),,RECORD_STATUS from maximum RECORD_STATUS for selected climatic tables.,,,,,
+19,EXPERIMENT_SECTION,PAVEMENT_FAMILY,VARCHAR2(5),,Code indicating pavement family assigned based on experiment design and layer structure of the pavement section.,PAVEMENT_FAMILY,,,,NN
+1,MNT_IMP,STATE_CODE,NUMBER(2),,Numerical code for state or province. U.S. codes are consistent with Federal Information Processing Standards.,STATE_PROVINCE,,,,PK
+2,MNT_IMP,SHRP_ID,VARCHAR2(4),,Test section identification number assigned by LTPP program. Must be combined with STATE_CODE to be unique.,,,,,PK
+3,MNT_IMP,IMP_DATE,DATE,,Date improvement(s) was performed.,,,,,PK
+4,MNT_IMP,IMP_TYPE,VARCHAR2(20),,Code for type of maintenance or rehabilitation work performed.,MAINT_WORK,,,,PK
+5,MNT_IMP,RECORD_STATUS,VARCHAR2(1),,A code indicating the general quality of the data.,,,,,NN
+6,MNT_IMP,CONSTRUCTION_NO,NUMBER(2),,Event number used to relate changes in pavement structure with other time dependent data elements. This field is set to 1 when a test section is initially accepted into LTPP and is incremented with each change to the layer structure.,,,,,NN
+7,MNT_IMP,DATA_AVAIL_IMS,VARCHAR2(1),,Code indicating whether detailed data is available in the IMS.,Y_N,,,,NN
+1,MON_HSS_PROFILE_SECTION,VISIT_NO,VARCHAR2(10),,Unique identification for each site visit made by profiling equipment.,,,,,PK
+2,MON_HSS_PROFILE_SECTION,RUN_NUMBER,VARCHAR2(1),,Number indicating the position of the run in the series.,,,,,PK
+3,MON_HSS_PROFILE_SECTION,IRI_LEFT_WHEEL_PATH,"NUMBER(5,3)",,IRI value for left wheel path.,,m/km,,,
+4,MON_HSS_PROFILE_SECTION,IRI_RIGHT_WHEEL_PATH,"NUMBER(5,3)",,IRI value for right wheel path.,,m/km,,,
+5,MON_HSS_PROFILE_SECTION,IRI_CENTER_LANE,"NUMBER(5,3)",,IRI value for center of the lane.,,m/km,,,
+6,MON_HSS_PROFILE_SECTION,MRI,"NUMBER(5,3)",,Mean Roughness Index - Average of the left and right wheel path IRI values.,,m/km,,,
+7,MON_HSS_PROFILE_SECTION,RMSVA_1,"NUMBER(8,4)",,Root mean square vertical acceleration for 1 foot base length.,,ft/sq s,,,
+8,MON_HSS_PROFILE_SECTION,RMSVA_2,"NUMBER(8,4)",,Root mean square vertical acceleration for 2 foot base length.,,ft/sq s,,,
+9,MON_HSS_PROFILE_SECTION,RMSVA_4,"NUMBER(8,4)",,Root mean square vertical acceleration for 4 foot base length.,,ft/sq s,,,
+10,MON_HSS_PROFILE_SECTION,RMSVA_8,"NUMBER(8,4)",,Root mean square vertical acceleration for 8 foot base length.,,ft/sq s,,,
+11,MON_HSS_PROFILE_SECTION,RMSVA_16,"NUMBER(8,4)",,Root mean square vertical acceleration for 16 foot base length.,,ft/sq s,,,
+12,MON_HSS_PROFILE_SECTION,RMSVA_32,"NUMBER(8,4)",,Root mean square vertical acceleration for 32 foot base length.,,ft/sq s,,,
+13,MON_HSS_PROFILE_SECTION,RMSVA_64,"NUMBER(8,4)",,Root mean square vertical acceleration for 64 foot base length.,,ft/sq s,,,
+14,MON_HSS_PROFILE_SECTION,RMSVA_128,"NUMBER(8,4)",,Root mean square vertical acceleration for 128 foot base length.,,ft/sq s,,,
+15,MON_HSS_PROFILE_SECTION,SLOPE_VARIANCE,"NUMBER(9,6)",,Approximation of slope variance as computed by PROFCHK software.,,,,,
+16,MON_HSS_PROFILE_SECTION,SPIKE_COUNTER,NUMBER(3),,"Total count of spikes detected by PROQUAL for a section with a given profile date, time and run number.",,,,,
+17,MON_HSS_PROFILE_SECTION,RECORD_STATUS,VARCHAR2(1),,A code indicating the general quality of the data.,,,,,
+1,MON_HSS_RUN_NO,VISIT_NO,VARCHAR2(10),,Unique identification for each site visit made by profiling equipment.,,,,,PK
+2,MON_HSS_RUN_NO,RUN_NUMBER,VARCHAR2(1),,Number indicating the position of the run in the series.,,,,,PK
+3,MON_HSS_RUN_NO,START_TIME,VARCHAR2(8),,Time of the start of the run.,,,,,NN
+4,MON_HSS_RUN_NO,START_DATE,DATE,,Date of the start of the run.,,,,,NN
+5,MON_HSS_RUN_NO,LOAD_DATE,DATE,,Date the data were loaded into the IMS.,,,,,
+6,MON_HSS_RUN_NO,CLOUD_CONDITIONS,VARCHAR2(10),,Description of the cloud conditions.,,,,,
+7,MON_HSS_RUN_NO,OTHER_WEATHER_INFO,VARCHAR2(40),,A description of other weather information at the time of the run.,,,,,
+8,MON_HSS_RUN_NO,AVERAGE_SPEED,"NUMBER(3,1)",,Average speed of the profilometer during the test.,,km/h,,,
+9,MON_HSS_RUN_NO,SURVEY_LENGTH,"NUMBER(7,2)",,Length of section surveyed,,m,,,
+10,MON_HSS_RUN_NO,SECTION_START,"NUMBER(7,2)",,Station in the data file that corresponds to the start of the section.,,m,,,
+11,MON_HSS_RUN_NO,END_OF_RUN_COMMENT,VARCHAR2(100),,General comment.,,,,,
+12,MON_HSS_RUN_NO,OPERATOR_COMMENT,VARCHAR2(100),,General operator comment.,,,,,
+13,MON_HSS_RUN_NO,RCO_COMMENT,VARCHAR2(100),,RCO comment.,,,,,
+14,MON_HSS_RUN_NO,RCO_CODE,VARCHAR2(1),,"Quality assurance code to explain ""spikes"" or other anomalous features in profile data.",RCO_CODE,,,,
+15,MON_HSS_RUN_NO,GPS_LATITUDE_START,"NUMBER(8,6)",,"Latitude of the start of the profile measurement, as measured by the vehicle GPS.",,deg,,,
+16,MON_HSS_RUN_NO,GPS_LONGITUDE_START,"NUMBER(9,6)",,"Longitude of the start of the profile measurement, as measured by the vehicle GPS.",,deg,,,
+17,MON_HSS_RUN_NO,AVG_AIR_TEMP,"NUMBER(4,1)",,Ambient air temperature averaged over the run.,,deg C,,,
+18,MON_HSS_RUN_NO,AVG_SURFACE_TEMP,"NUMBER(4,1)",,Pavement surface temperature averaged over the length of the run.,,deg C,,,
+19,MON_HSS_RUN_NO,RECORD_STATUS,VARCHAR2(1),,A code indicating the general quality of the data.,,,,,
+1,MON_HSS_VISIT_NO,VISIT_NO,VARCHAR2(10),,Unique identification for each site visit made by profiling equipment.,,,,,PK
+2,MON_HSS_VISIT_NO,UNIT_ID,VARCHAR2(8),,Unique identification for each configuration of each unit used to collect high speed survey data.,,,,,FK
+3,MON_HSS_VISIT_NO,STATE_CODE,NUMBER(2),,Numerical code for state or province. U.S. codes are consistent with Federal Information Processing Standards.,STATE_PROVINCE,,,,NN
+4,MON_HSS_VISIT_NO,SHRP_ID,VARCHAR2(4),,Test section identification number assigned by LTPP program. Must be combined with STATE_CODE to be unique.,,,,,NN
+5,MON_HSS_VISIT_NO,CONSTRUCTION_NO,NUMBER(2),,Event number used to relate changes in pavement structure with other time dependent data elements. This field is set to 1 when a test section is initially accepted into LTPP and is incremented with each change to the layer structure.,,,,,NN
+6,MON_HSS_VISIT_NO,VISIT_DATE,DATE,,Date the profile visit was started.,,,,,NN
+7,MON_HSS_VISIT_NO,OPERATOR_AND_DRIVER,VARCHAR2(20),,Name of the vehicle operator/driver.,,,,,NN
+8,MON_HSS_VISIT_NO,SURFACE_CONDITION,VARCHAR2(20),,Description of the surface condition.,,,,,
+9,MON_HSS_VISIT_NO,SURFACE_FINISH_TYPE,VARCHAR2(100),,The type of surface finish for texture measurements.,,,,,
+10,MON_HSS_VISIT_NO,SURFACE_FINISH_COMMENT,VARCHAR2(100),,Comment identifying any additional information related to the surface finish for texture measurements.,,,,,
+11,MON_HSS_VISIT_NO,NO_FAULT_LOCATIONS,NUMBER(3),,Number of locations with measured faulting in the most recent distress survey.,,,,,
+12,MON_HSS_VISIT_NO,RECORD_STATUS,VARCHAR2(1),,A code indicating the general quality of the data.,,,,,
+1,RHB_IMP,SHRP_ID,VARCHAR2(4),,Test section identification number assigned by LTPP program. Must be combined with STATE_CODE to be unique.,,,,,PK
+2,RHB_IMP,STATE_CODE,NUMBER(2),,Numerical code for state or province. U.S. codes are consistent with Federal Information Processing Standards.,STATE_PROVINCE,,,,PK
+3,RHB_IMP,CONSTRUCTION_NO,NUMBER(2),,Event number used to relate changes in pavement structure with other time dependent data elements. This field is set to 1 when a test section is initially accepted into LTPP and is incremented with each change to the layer structure.,,,,,NN
+4,RHB_IMP,IMP_DATE,DATE,REHAB Sheet 1,Date improvement(s) was performed.,,,1,,PK
+5,RHB_IMP,IMP_TYPE,NUMBER(2),REHAB Sheet 1,Code for type of maintenance or rehabilitation work performed.,MAINT_WORK,,2,,PK
+6,RHB_IMP,IMP_QUANTITY,NUMBER(5),REHAB Sheet 1,Quantity of work performed.,,See Table A.17,3,,
+7,RHB_IMP,IMP_THICKNESS,"NUMBER(3,1)",REHAB Sheet 1,Improvement thickness.,,in,4,,
+8,RHB_IMP,IMP_COST,NUMBER(3),REHAB Sheet 1,Cost (x 1000) per lane mile.,,1000s $/lane mi,5,,
+9,RHB_IMP,RECORD_STATUS,VARCHAR2(1),,A code indicating the general quality of the data.,,,,,
+10,RHB_IMP,DATA_AVAIL_IMS,VARCHAR2(1),,Code indicating whether detailed data is available in the IMS.,Y_N,,,,
+11,RHB_IMP,IMP_QUANTITY_UNITS,VARCHAR2(30),,Units defined by MAINT_WORK code in IMP_TYPE field.,UNITS,,,,

@@ -1,0 +1,630 @@
+{
+  "standard_id": "JTG 5210-2018",
+  "source_sha256": "0aaf7e221fdd2ddb94e0b105ae0f7e161361dde21042c45220bbb0e3da3f47e4",
+  "arithmetic": "Independent Python Decimal at 50 digits, formulas transcribed from visually inspected official PDF. No implementation code imported.",
+  "numeric_cases": [
+    {
+      "id": "rqi_expressway_or_class1_0",
+      "metric": "RQI",
+      "road_group": "expressway_or_class1",
+      "iri_m_per_km": "0",
+      "a0": "0.026",
+      "a1": "0.65",
+      "raw_expected_decimal": "97.465886939571150097465886939571150097465886939571",
+      "expected_2dp": "97.47",
+      "clause": "7.4.7; 7.2.6",
+      "independent_derivation": "100 / (1 + 0.026 * exp(0.65 * 0))",
+      "note": "Half-up used only to serialize these non-tie examples; source does not specify tie mode."
+    },
+    {
+      "id": "rqi_expressway_or_class1_1",
+      "metric": "RQI",
+      "road_group": "expressway_or_class1",
+      "iri_m_per_km": "1",
+      "a0": "0.026",
+      "a1": "0.65",
+      "raw_expected_decimal": "95.255870749764447582779053388135306116510110451968",
+      "expected_2dp": "95.26",
+      "clause": "7.4.7; 7.2.6",
+      "independent_derivation": "100 / (1 + 0.026 * exp(0.65 * 1))",
+      "note": "Half-up used only to serialize these non-tie examples; source does not specify tie mode."
+    },
+    {
+      "id": "rqi_expressway_or_class1_2",
+      "metric": "RQI",
+      "road_group": "expressway_or_class1",
+      "iri_m_per_km": "2",
+      "a0": "0.026",
+      "a1": "0.65",
+      "raw_expected_decimal": "91.290709865184193727844395944387698187225536897290",
+      "expected_2dp": "91.29",
+      "clause": "7.4.7; 7.2.6",
+      "independent_derivation": "100 / (1 + 0.026 * exp(0.65 * 2))",
+      "note": "Half-up used only to serialize these non-tie examples; source does not specify tie mode."
+    },
+    {
+      "id": "rqi_expressway_or_class1_4",
+      "metric": "RQI",
+      "road_group": "expressway_or_class1",
+      "iri_m_per_km": "4",
+      "a0": "0.026",
+      "a1": "0.65",
+      "raw_expected_decimal": "74.070936269547266431624766658938879251635002551438",
+      "expected_2dp": "74.07",
+      "clause": "7.4.7; 7.2.6",
+      "independent_derivation": "100 / (1 + 0.026 * exp(0.65 * 4))",
+      "note": "Half-up used only to serialize these non-tie examples; source does not specify tie mode."
+    },
+    {
+      "id": "rqi_expressway_or_class1_8",
+      "metric": "RQI",
+      "road_group": "expressway_or_class1",
+      "iri_m_per_km": "8",
+      "a0": "0.026",
+      "a1": "0.65",
+      "raw_expected_decimal": "17.503698522186858041769314794836398381096739459857",
+      "expected_2dp": "17.50",
+      "clause": "7.4.7; 7.2.6",
+      "independent_derivation": "100 / (1 + 0.026 * exp(0.65 * 8))",
+      "note": "Half-up used only to serialize these non-tie examples; source does not specify tie mode."
+    },
+    {
+      "id": "rqi_expressway_or_class1_20",
+      "metric": "RQI",
+      "road_group": "expressway_or_class1",
+      "iri_m_per_km": "20",
+      "a0": "0.026",
+      "a1": "0.65",
+      "raw_expected_decimal": "0.0086928189255330188017036971157715595135661166440212",
+      "expected_2dp": "0.01",
+      "clause": "7.4.7; 7.2.6",
+      "independent_derivation": "100 / (1 + 0.026 * exp(0.65 * 20))",
+      "note": "Half-up used only to serialize these non-tie examples; source does not specify tie mode."
+    },
+    {
+      "id": "rqi_class2_3_4_0",
+      "metric": "RQI",
+      "road_group": "class2_3_4",
+      "iri_m_per_km": "0",
+      "a0": "0.0185",
+      "a1": "0.58",
+      "raw_expected_decimal": "98.183603338242513500245459008345606283750613647521",
+      "expected_2dp": "98.18",
+      "clause": "7.4.7; 7.2.6",
+      "independent_derivation": "100 / (1 + 0.0185 * exp(0.58 * 0))",
+      "note": "Half-up used only to serialize these non-tie examples; source does not specify tie mode."
+    },
+    {
+      "id": "rqi_class2_3_4_1",
+      "metric": "RQI",
+      "road_group": "class2_3_4",
+      "iri_m_per_km": "1",
+      "a0": "0.0185",
+      "a1": "0.58",
+      "raw_expected_decimal": "96.801512405739457754206854485392181897049876470999",
+      "expected_2dp": "96.80",
+      "clause": "7.4.7; 7.2.6",
+      "independent_derivation": "100 / (1 + 0.0185 * exp(0.58 * 1))",
+      "note": "Half-up used only to serialize these non-tie examples; source does not specify tie mode."
+    },
+    {
+      "id": "rqi_class2_3_4_2",
+      "metric": "RQI",
+      "road_group": "class2_3_4",
+      "iri_m_per_km": "2",
+      "a0": "0.0185",
+      "a1": "0.58",
+      "raw_expected_decimal": "94.427478893604356327302206272097288361616726691820",
+      "expected_2dp": "94.43",
+      "clause": "7.4.7; 7.2.6",
+      "independent_derivation": "100 / (1 + 0.0185 * exp(0.58 * 2))",
+      "note": "Half-up used only to serialize these non-tie examples; source does not specify tie mode."
+    },
+    {
+      "id": "rqi_class2_3_4_4",
+      "metric": "RQI",
+      "road_group": "class2_3_4",
+      "iri_m_per_km": "4",
+      "a0": "0.0185",
+      "a1": "0.58",
+      "raw_expected_decimal": "84.157376084451568848728223646548064247012601788387",
+      "expected_2dp": "84.16",
+      "clause": "7.4.7; 7.2.6",
+      "independent_derivation": "100 / (1 + 0.0185 * exp(0.58 * 4))",
+      "note": "Half-up used only to serialize these non-tie examples; source does not specify tie mode."
+    },
+    {
+      "id": "rqi_class2_3_4_8",
+      "metric": "RQI",
+      "road_group": "class2_3_4",
+      "iri_m_per_km": "8",
+      "a0": "0.0185",
+      "a1": "0.58",
+      "raw_expected_decimal": "34.298605501369904488716873288667083576575764737703",
+      "expected_2dp": "34.30",
+      "clause": "7.4.7; 7.2.6",
+      "independent_derivation": "100 / (1 + 0.0185 * exp(0.58 * 8))",
+      "note": "Half-up used only to serialize these non-tie examples; source does not specify tie mode."
+    },
+    {
+      "id": "rqi_class2_3_4_20",
+      "metric": "RQI",
+      "road_group": "class2_3_4",
+      "iri_m_per_km": "20",
+      "a0": "0.0185",
+      "a1": "0.58",
+      "raw_expected_decimal": "0.049521883875259273233874472957153600728635840988598",
+      "expected_2dp": "0.05",
+      "clause": "7.4.7; 7.2.6",
+      "independent_derivation": "100 / (1 + 0.0185 * exp(0.58 * 20))",
+      "note": "Half-up used only to serialize these non-tie examples; source does not specify tie mode."
+    },
+    {
+      "id": "pci_asphalt_zero",
+      "metric": "PCI",
+      "surface": "asphalt",
+      "area_m2": "1000",
+      "weighted_damage_area_m2": "0",
+      "dr_percent": "0",
+      "raw_expected_decimal": "100.00",
+      "domain_bounded_expected_decimal": "100",
+      "expected_2dp": "100.00",
+      "clause": "7.4.5; 7.4.6 when automated; 3.0.3; 7.2.6",
+      "independent_derivation": "All 21 applicable manual damage quantities explicitly surveyed and zero.",
+      "note": "Clipping to 0-100 implements the explicit indicator-domain requirement; formula itself is not printed as a min/max expression."
+    },
+    {
+      "id": "pci_asphalt_alligator_light",
+      "metric": "PCI",
+      "surface": "asphalt",
+      "area_m2": "1000",
+      "weighted_damage_area_m2": "6",
+      "dr_percent": "0.6",
+      "raw_expected_decimal": "87.846829963490029321689052466505209291391276669572",
+      "domain_bounded_expected_decimal": "87.846829963490029321689052466505209291391276669572",
+      "expected_2dp": "87.85",
+      "clause": "7.4.5; 7.4.6 when automated; 3.0.3; 7.2.6",
+      "independent_derivation": "Light alligator area 10 m2 * manual weight 0.6 = 6 m2; other surveyed categories zero.",
+      "note": "Clipping to 0-100 implements the explicit indicator-domain requirement; formula itself is not printed as a min/max expression."
+    },
+    {
+      "id": "pci_asphalt_longitudinal_manual",
+      "metric": "PCI",
+      "surface": "asphalt",
+      "area_m2": "600",
+      "weighted_damage_area_m2": "6",
+      "dr_percent": "1",
+      "raw_expected_decimal": "85.000000000000000000000000000000000000000000000000",
+      "domain_bounded_expected_decimal": "85.000000000000000000000000000000000000000000000000",
+      "expected_2dp": "85.00",
+      "clause": "7.4.5; 7.4.6 when automated; 3.0.3; 7.2.6",
+      "independent_derivation": "Light longitudinal crack 50 m * 0.2 m = 10 m2; * manual weight 0.6 = 6 m2; other surveyed categories zero.",
+      "note": "Clipping to 0-100 implements the explicit indicator-domain requirement; formula itself is not printed as a min/max expression."
+    },
+    {
+      "id": "pci_asphalt_longitudinal_auto",
+      "metric": "PCI",
+      "surface": "asphalt",
+      "area_m2": "600",
+      "weighted_damage_area_m2": "6",
+      "dr_percent": "1",
+      "raw_expected_decimal": "85.000000000000000000000000000000000000000000000000",
+      "domain_bounded_expected_decimal": "85.000000000000000000000000000000000000000000000000",
+      "expected_2dp": "85.00",
+      "clause": "7.4.5; 7.4.6 when automated; 3.0.3; 7.2.6",
+      "independent_derivation": "300 calibrated cells * 0.01 m2 = 3 m2; * automatic factor 2.0 = 6 m2; other surveyed categories zero.",
+      "note": "Clipping to 0-100 implements the explicit indicator-domain requirement; formula itself is not printed as a min/max expression."
+    },
+    {
+      "id": "pci_concrete_crack_manual",
+      "metric": "PCI",
+      "surface": "concrete",
+      "area_m2": "1000",
+      "weighted_damage_area_m2": "10",
+      "dr_percent": "1",
+      "raw_expected_decimal": "89.340000000000000000000000000000000000000000000000",
+      "domain_bounded_expected_decimal": "89.340000000000000000000000000000000000000000000000",
+      "expected_2dp": "89.34",
+      "clause": "7.4.5; 7.4.6 when automated; 3.0.3; 7.2.6",
+      "independent_derivation": "Moderate crack 12.5 m * 1.0 m * manual weight 0.8 = 10 m2; other surveyed categories zero.",
+      "note": "Clipping to 0-100 implements the explicit indicator-domain requirement; formula itself is not printed as a min/max expression."
+    },
+    {
+      "id": "pci_concrete_crack_auto",
+      "metric": "PCI",
+      "surface": "concrete",
+      "area_m2": "1000",
+      "weighted_damage_area_m2": "10",
+      "dr_percent": "1",
+      "raw_expected_decimal": "89.340000000000000000000000000000000000000000000000",
+      "domain_bounded_expected_decimal": "89.340000000000000000000000000000000000000000000000",
+      "expected_2dp": "89.34",
+      "clause": "7.4.5; 7.4.6 when automated; 3.0.3; 7.2.6",
+      "independent_derivation": "100 calibrated cells * 0.01 m2 * automatic factor 10 = 10 m2; other surveyed categories zero.",
+      "note": "Clipping to 0-100 implements the explicit indicator-domain requirement; formula itself is not printed as a min/max expression."
+    },
+    {
+      "id": "pci_asphalt_full_weighted_damage",
+      "metric": "PCI",
+      "surface": "asphalt",
+      "area_m2": "1000",
+      "weighted_damage_area_m2": "1000",
+      "dr_percent": "100",
+      "raw_expected_decimal": "-0.02101538204331620132601756594346692393704523129",
+      "domain_bounded_expected_decimal": "0",
+      "expected_2dp": "0.00",
+      "clause": "7.4.5; 7.4.6 when automated; 3.0.3; 7.2.6",
+      "independent_derivation": "Weighted damage equals investigation area; DR=100%; enforce indicator domain per 3.0.3.",
+      "note": "Clipping to 0-100 implements the explicit indicator-domain requirement; formula itself is not printed as a min/max expression."
+    }
+  ],
+  "inverse_rqi_checks": [
+    {
+      "road_group": "expressway_or_class1",
+      "rqi_exact_target": "90",
+      "iri_inverse_decimal": "2.234514097883747113527329734130070831734700417108",
+      "derivation": "IRI = ln((100 / target - 1) / a0) / a1",
+      "note": "An algebraic check, not a rounded IRI threshold in the standard."
+    },
+    {
+      "road_group": "expressway_or_class1",
+      "rqi_exact_target": "88",
+      "iri_inverse_decimal": "2.5495824250314597607681912900443342871889537789088",
+      "derivation": "IRI = ln((100 / target - 1) / a0) / a1",
+      "note": "An algebraic check, not a rounded IRI threshold in the standard."
+    },
+    {
+      "road_group": "expressway_or_class1",
+      "rqi_exact_target": "80",
+      "iri_inverse_decimal": "3.4820990459088682888442931663280681750331324893005",
+      "derivation": "IRI = ln((100 / target - 1) / a0) / a1",
+      "note": "An algebraic check, not a rounded IRI threshold in the standard."
+    },
+    {
+      "road_group": "expressway_or_class1",
+      "rqi_exact_target": "70",
+      "iri_inverse_decimal": "4.3113244316514636813433035300137591152814495615488",
+      "derivation": "IRI = ln((100 / target - 1) / a0) / a1",
+      "note": "An algebraic check, not a rounded IRI threshold in the standard."
+    },
+    {
+      "road_group": "expressway_or_class1",
+      "rqi_exact_target": "60",
+      "iri_inverse_decimal": "4.9910671274653701917003718239465358666931476358514",
+      "derivation": "IRI = ln((100 / target - 1) / a0) / a1",
+      "note": "An algebraic check, not a rounded IRI threshold in the standard."
+    },
+    {
+      "road_group": "class2_3_4",
+      "rqi_exact_target": "90",
+      "iri_inverse_decimal": "3.0909654647614457488148626562668458925581825817816",
+      "derivation": "IRI = ln((100 / target - 1) / a0) / a1",
+      "note": "An algebraic check, not a rounded IRI threshold in the standard."
+    },
+    {
+      "road_group": "class2_3_4",
+      "rqi_exact_target": "88",
+      "iri_inverse_decimal": "3.444059279668365094860655779274210109877604452765",
+      "derivation": "IRI = ln((100 / target - 1) / a0) / a1",
+      "note": "An algebraic check, not a rounded IRI threshold in the standard."
+    },
+    {
+      "road_group": "class2_3_4",
+      "rqi_exact_target": "80",
+      "iri_inverse_decimal": "4.4891210099620125832218044337301187772891840419974",
+      "derivation": "IRI = ln((100 / target - 1) / a0) / a1",
+      "note": "An algebraic check, not a rounded IRI threshold in the standard."
+    },
+    {
+      "road_group": "class2_3_4",
+      "rqi_exact_target": "70",
+      "iri_inverse_decimal": "5.4184253215700936265396608757916689689467807608962",
+      "derivation": "IRI = ln((100 / target - 1) / a0) / a1",
+      "note": "An algebraic check, not a rounded IRI threshold in the standard."
+    },
+    {
+      "road_group": "class2_3_4",
+      "rqi_exact_target": "60",
+      "iri_inverse_decimal": "6.1802059289477474743536167224404705007012699820974",
+      "derivation": "IRI = ln((100 / target - 1) / a0) / a1",
+      "note": "An algebraic check, not a rounded IRI threshold in the standard."
+    }
+  ],
+  "grade_cases": [
+    {
+      "metric": "RQI",
+      "surface": "asphalt",
+      "road": "all",
+      "score_to_classify": 90,
+      "expected_grade": "优",
+      "clause": "4.0.2 and notes"
+    },
+    {
+      "metric": "RQI",
+      "surface": "asphalt",
+      "road": "all",
+      "score_to_classify": 89.99,
+      "expected_grade": "良",
+      "clause": "4.0.2 and notes"
+    },
+    {
+      "metric": "RQI",
+      "surface": "asphalt",
+      "road": "all",
+      "score_to_classify": 80,
+      "expected_grade": "良",
+      "clause": "4.0.2 and notes"
+    },
+    {
+      "metric": "RQI",
+      "surface": "asphalt",
+      "road": "all",
+      "score_to_classify": 79.99,
+      "expected_grade": "中",
+      "clause": "4.0.2 and notes"
+    },
+    {
+      "metric": "RQI",
+      "surface": "asphalt",
+      "road": "all",
+      "score_to_classify": 70,
+      "expected_grade": "中",
+      "clause": "4.0.2 and notes"
+    },
+    {
+      "metric": "RQI",
+      "surface": "asphalt",
+      "road": "all",
+      "score_to_classify": 69.99,
+      "expected_grade": "次",
+      "clause": "4.0.2 and notes"
+    },
+    {
+      "metric": "RQI",
+      "surface": "asphalt",
+      "road": "all",
+      "score_to_classify": 60,
+      "expected_grade": "次",
+      "clause": "4.0.2 and notes"
+    },
+    {
+      "metric": "RQI",
+      "surface": "asphalt",
+      "road": "all",
+      "score_to_classify": 59.99,
+      "expected_grade": "差",
+      "clause": "4.0.2 and notes"
+    },
+    {
+      "metric": "RQI",
+      "surface": "concrete",
+      "road": "all",
+      "score_to_classify": 88,
+      "expected_grade": "优",
+      "clause": "4.0.2 and notes"
+    },
+    {
+      "metric": "RQI",
+      "surface": "concrete",
+      "road": "all",
+      "score_to_classify": 87.99,
+      "expected_grade": "良",
+      "clause": "4.0.2 and notes"
+    },
+    {
+      "metric": "RQI",
+      "surface": "concrete",
+      "road": "all",
+      "score_to_classify": 80,
+      "expected_grade": "良",
+      "clause": "4.0.2 and notes"
+    },
+    {
+      "metric": "RQI",
+      "surface": "concrete",
+      "road": "all",
+      "score_to_classify": 79.99,
+      "expected_grade": "中",
+      "clause": "4.0.2 and notes"
+    },
+    {
+      "metric": "RQI",
+      "surface": "concrete",
+      "road": "all",
+      "score_to_classify": 70,
+      "expected_grade": "中",
+      "clause": "4.0.2 and notes"
+    },
+    {
+      "metric": "RQI",
+      "surface": "concrete",
+      "road": "all",
+      "score_to_classify": 69.99,
+      "expected_grade": "次",
+      "clause": "4.0.2 and notes"
+    },
+    {
+      "metric": "RQI",
+      "surface": "concrete",
+      "road": "all",
+      "score_to_classify": 60,
+      "expected_grade": "次",
+      "clause": "4.0.2 and notes"
+    },
+    {
+      "metric": "RQI",
+      "surface": "concrete",
+      "road": "all",
+      "score_to_classify": 59.99,
+      "expected_grade": "差",
+      "clause": "4.0.2 and notes"
+    },
+    {
+      "metric": "PCI",
+      "surface": "asphalt_or_concrete",
+      "road": "expressway",
+      "score_to_classify": 92,
+      "expected_grade": "优",
+      "clause": "4.0.2 and notes"
+    },
+    {
+      "metric": "PCI",
+      "surface": "asphalt_or_concrete",
+      "road": "expressway",
+      "score_to_classify": 91.99,
+      "expected_grade": "良",
+      "clause": "4.0.2 and notes"
+    },
+    {
+      "metric": "PCI",
+      "surface": "asphalt_or_concrete",
+      "road": "expressway",
+      "score_to_classify": 80,
+      "expected_grade": "良",
+      "clause": "4.0.2 and notes"
+    },
+    {
+      "metric": "PCI",
+      "surface": "asphalt_or_concrete",
+      "road": "expressway",
+      "score_to_classify": 79.99,
+      "expected_grade": "中",
+      "clause": "4.0.2 and notes"
+    },
+    {
+      "metric": "PCI",
+      "surface": "asphalt_or_concrete",
+      "road": "expressway",
+      "score_to_classify": 70,
+      "expected_grade": "中",
+      "clause": "4.0.2 and notes"
+    },
+    {
+      "metric": "PCI",
+      "surface": "asphalt_or_concrete",
+      "road": "expressway",
+      "score_to_classify": 69.99,
+      "expected_grade": "次",
+      "clause": "4.0.2 and notes"
+    },
+    {
+      "metric": "PCI",
+      "surface": "asphalt_or_concrete",
+      "road": "expressway",
+      "score_to_classify": 60,
+      "expected_grade": "次",
+      "clause": "4.0.2 and notes"
+    },
+    {
+      "metric": "PCI",
+      "surface": "asphalt_or_concrete",
+      "road": "expressway",
+      "score_to_classify": 59.99,
+      "expected_grade": "差",
+      "clause": "4.0.2 and notes"
+    },
+    {
+      "metric": "PCI",
+      "surface": "asphalt_or_concrete",
+      "road": "class1_2_3_4",
+      "score_to_classify": 90,
+      "expected_grade": "优",
+      "clause": "4.0.2 and notes"
+    },
+    {
+      "metric": "PCI",
+      "surface": "asphalt_or_concrete",
+      "road": "class1_2_3_4",
+      "score_to_classify": 89.99,
+      "expected_grade": "良",
+      "clause": "4.0.2 and notes"
+    },
+    {
+      "metric": "PCI",
+      "surface": "asphalt_or_concrete",
+      "road": "class1_2_3_4",
+      "score_to_classify": 80,
+      "expected_grade": "良",
+      "clause": "4.0.2 and notes"
+    },
+    {
+      "metric": "PCI",
+      "surface": "asphalt_or_concrete",
+      "road": "class1_2_3_4",
+      "score_to_classify": 79.99,
+      "expected_grade": "中",
+      "clause": "4.0.2 and notes"
+    },
+    {
+      "metric": "PCI",
+      "surface": "asphalt_or_concrete",
+      "road": "class1_2_3_4",
+      "score_to_classify": 70,
+      "expected_grade": "中",
+      "clause": "4.0.2 and notes"
+    },
+    {
+      "metric": "PCI",
+      "surface": "asphalt_or_concrete",
+      "road": "class1_2_3_4",
+      "score_to_classify": 69.99,
+      "expected_grade": "次",
+      "clause": "4.0.2 and notes"
+    },
+    {
+      "metric": "PCI",
+      "surface": "asphalt_or_concrete",
+      "road": "class1_2_3_4",
+      "score_to_classify": 60,
+      "expected_grade": "次",
+      "clause": "4.0.2 and notes"
+    },
+    {
+      "metric": "PCI",
+      "surface": "asphalt_or_concrete",
+      "road": "class1_2_3_4",
+      "score_to_classify": 59.99,
+      "expected_grade": "差",
+      "clause": "4.0.2 and notes"
+    }
+  ],
+  "project_safety_guard_cases": [
+    {
+      "case": "IRI missing",
+      "expected": "insufficient_data"
+    },
+    {
+      "case": "road class absent",
+      "expected": "insufficient_data; cannot select RQI coefficients"
+    },
+    {
+      "case": "IRI unit absent/incompatible",
+      "expected": "reject or insufficient_data; no silent unit guess"
+    },
+    {
+      "case": "IRI negative, NaN, or infinity",
+      "expected": "reject invalid physical input"
+    },
+    {
+      "case": "PCI investigation area absent, zero or negative",
+      "expected": "reject or insufficient_data"
+    },
+    {
+      "case": "damage category unobserved/null",
+      "expected": "do not convert null to surveyed zero"
+    },
+    {
+      "case": "mixed survey dates, directions, lanes or extents",
+      "expected": "do not silently combine into one assessment"
+    },
+    {
+      "case": "YOLO confidence, uncalibrated bounding box pixels",
+      "expected": "incompatible with physical IRI or PCI area"
+    },
+    {
+      "case": "incomplete PQI or MQI positive-weight components",
+      "expected": "partial/insufficient_data; do not renormalize remaining weights"
+    }
+  ],
+  "rounding_limitation": "7.2.6 requires final results to retain 2 decimals, and commentary permits 0/100 integers. It does not specify intermediate rounding order, grade-before/after-rounding, or tie-breaking mode. Record the application convention separately; these grade cases avoid half-cent ties."
+}

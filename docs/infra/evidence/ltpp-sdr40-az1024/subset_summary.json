@@ -1,0 +1,35 @@
+{
+  "state_code": 4,
+  "shrp_id": "1024",
+  "source_release": "SDR40",
+  "counts": {
+    "MON_HSS_VISIT_NO": 24,
+    "MNT_IMP": 7,
+    "RHB_IMP": 1,
+    "EXPERIMENT_SECTION": 8,
+    "MON_HSS_RUN_NO": 120,
+    "MON_HSS_PROFILE_SECTION": 120
+  },
+  "joined_runs": 120,
+  "distinct_visit_dates": 24,
+  "actual_date_range": [
+    "1990-04-03",
+    "2021-02-11"
+  ],
+  "maintenance_events": 8,
+  "candidate_calendar_9_to_15_month_pairs": 9,
+  "pairs_with_known_intervention": 3,
+  "all_run_join_status_counts": {
+    "EEE": 120
+  },
+  "parser": "access-parser==0.0.6; construct==2.10.70",
+  "limitations": [
+    "Single section is an import/integrity sample, not sufficient for new-section holdout model evaluation.",
+    "No event row is not proof of no treatment; maintenance completeness is unknown.",
+    "Recorded improvement dates may be approximate; date precision is not present in selected source fields.",
+    "CSV blank represents null; JSONL is canonical for preserving null versus zero.",
+    "MDB stores float values with binary representation tails; source dictionary declares IRI NUMBER(5,3); raw values remain unchanged.",
+    "Current-release data and later LOAD_DATE values do not establish real-time historical availability.",
+    "US pavement section does not establish Chinese road class or compliance with JTG survey requirements."
+  ]
+}

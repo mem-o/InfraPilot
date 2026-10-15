@@ -1,0 +1,40 @@
+{
+  "mapping_version": 1,
+  "source": {
+    "id": "synthetic-vehicle-1",
+    "kind": "simulated",
+    "dataset_version": "recorded-demo/1",
+    "uri": "synthetic:vehicle",
+    "acquired_at": "2025-02-01T00:00:00Z"
+  },
+  "fields": {
+    "source_record_id": "source_record_id",
+    "observed_at": "observed_at",
+    "asset_id": "asset_id",
+    "asset_type": "asset_type",
+    "component_id": "component_id",
+    "component_type": "component_type",
+    "longitude": "longitude",
+    "latitude": "latitude",
+    "crs": "crs",
+    "chainage": "chainage",
+    "chainage_unit": "chainage_unit",
+    "direction": "direction",
+    "lane": "lane",
+    "metric": "metric",
+    "value": "value",
+    "unit": "unit",
+    "quality": "quality",
+    "evidence_path": "evidence_path",
+    "media_captured_at": "media_captured_at",
+    "raw_label": "raw_label",
+    "raw_severity": "raw_severity",
+    "calibration_status": "calibration_status",
+    "calibration_ref": "calibration_ref",
+    "record_kind": "record_kind"
+  },
+  "date": {
+    "precision": "instant"
+  },
+  "media_tolerance_seconds": 1
+}
